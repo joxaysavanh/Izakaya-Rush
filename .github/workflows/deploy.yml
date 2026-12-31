@@ -32,11 +32,11 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+      # Needs Settings -> Pages -> Source set to "GitHub Actions" once, by the
+      # repository owner. The workflow cannot do it: GITHUB_TOKEN is not
+      # allowed to create a Pages site, so `enablement: true` fails with
+      # "Resource not accessible by integration".
       - uses: actions/configure-pages@v5
-        # creates the Pages site on the first run, so nobody has to go and set
-        # Settings -> Pages -> Source by hand
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

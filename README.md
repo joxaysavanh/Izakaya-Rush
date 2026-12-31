@@ -40,8 +40,13 @@ so the site lands at the right sub-path even if the repo is renamed.
 git push -u origin main
 ```
 
-Then once, in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The
-first deploy takes about a minute and the game is live at:
+**One manual step, once:** in the repository's **Settings → Pages**, set **Source** to
+**GitHub Actions**. The workflow genuinely cannot do this for you — `GITHUB_TOKEN` is not permitted
+to create a Pages site, so a first run before this switch is flipped fails at `configure-pages`
+with *Resource not accessible by integration*. Flip it, re-run the workflow, and it is the last
+time anyone touches it.
+
+The first deploy takes about a minute and the game is live at:
 
 <https://joxaysavanh.github.io/Izakaya-Rush/>
 
