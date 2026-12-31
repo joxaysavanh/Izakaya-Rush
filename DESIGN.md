@@ -86,6 +86,78 @@ with 12 tiles is misery; tapping is instant, precise, and leaves both hands free
 | 4 | 🍣 **寿司屋** Sushi Bar | ★28 | fish names, 貫, わさび抜き | 貫 / 皿 |
 | 5 | 🥐 **パン屋** Bakery | ★42 | baked goods, bagging | 個 / 斤 / 袋 |
 | 6 | 🏪 **コンビニ** Konbini | ★58 | mixed goods + service questions | 点 / 本 / 枚 |
+| — | 🔪 **厨房** The Chef's Station | ★3 | **verbs**, ingredients, kitchen tools | 本 / 個 / 枚 / 袋 |
+
+### 厨房 is a track, not a seventh venue
+
+Every shop teaches the same sentence: a customer asks for a thing, politely,
+and the thing is the subject of the request. 「枝豆を一皿ください」. Six venues
+of that and a learner has a large vocabulary and no verbs at all.
+
+The kitchen inverts it. The chef tells you to **do** something, and the thing
+is the object of a verb that lands at the end of the sentence, where Japanese
+keeps the part that changes the meaning:
+
+> 「長ねぎを二本**持ってきて**」 bring me two spring onions
+> 「お皿を三枚**出して**」 get out three plates
+> 「ふきん**取って**」 pass the cloth
+
+Hearing the verb last, after you have already assembled the nouns and numbers,
+is the single hardest habit for a learner to build — and it is exactly what a
+service counter never asks for.
+
+So it opens at ★3, beside the ramen stall, rather than after 48 stages. It is
+listed last in `VENUES` so the six shops keep the targets they were calibrated
+against, and carries an explicit `curveRank: 1` so it still *plays* as the
+second thing you touch. Its archetypes are 大将 / 板前 / 先輩 / 女将さん / バイト,
+and they do not queue, tip, or say thank you. The counters are chosen to break
+a habit the shops build: a plate you hand over is 枚, not 皿, because you are
+counting the plate and not a serving on it.
+
+### ຮຽນຄຳສັບ — the study section
+
+The game cannot teach a word it is about to test you on under a clock. So
+there is a second, separate thing in the app, deliberately outside the loop:
+
+- Every one of the 162 words carries a **Lao** meaning (`src/game/lao.ts`),
+  because the people playing this read Lao, and glossing 枝豆 as "edamame"
+  teaches nothing to someone who does not already know what edamame is.
+- **Every venue is open from the start.** Locking vocabulary behind stars makes
+  sense for a game and no sense whatever for someone learning the language.
+- Flashcards speak on arrival, hide the meaning until tapped, and drill the
+  word's counter at 1 / 2 / 3 / 6 / 8 — the readings that mutate.
+- A four-choice quiz runs in three directions: hear it, read the Japanese, or
+  read the Lao. The same component runs before a stage, on the words that stage
+  introduces, because reading a list once does not stick.
+
+Meanings, not readings: pronunciation is taught by the 🔊 button and the
+romaji. A Lao transliteration of なまビール would teach a Lao approximation of
+Japanese rather than Japanese.
+
+A study answer nudges mastery but is capped just below the threshold at which a
+tile drops its label in a shift (`STUDY_CEILING`, see below). Flashcards carry
+you to the edge of that line; only the floor takes you over it.
+
+### The crutches come off as you learn
+
+The bubble said 枝豆 and the tile said 枝豆 — a shape match, no comprehension
+required. Three crutches were stacked, and they now come away one at a time as
+an item's mastery rises:
+
+| mastery | tile shows | what you must know |
+|---|---|---|
+| < 3 | picture + 漢字 | nothing — training wheels |
+| 3 – 4.5 | picture only | that 枝豆 *is* the green pods |
+| ≥ 4.5 | えだまめ only | how 枝豆 is *read* |
+
+Katakana words stop at picture-only: their reading is the glyph the bubble is
+already showing, so a "reading" tier would hand the crutch straight back.
+
+The board is also reshuffled **every shift**, seeded off its own hash so that
+two phones playing one challenge code get an identical layout — while nobody's
+thumb can learn that beer is top-left. Seeding it separately from the shift's
+own rng is what keeps the measured targets valid: the customer stream is
+untouched, and `npm run calibrate` reproduces `targets.ts` exactly.
 
 ### Stages within a venue (1–8)
 
