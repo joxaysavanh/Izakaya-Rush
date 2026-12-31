@@ -1,3 +1,4 @@
+import { boardOrder } from './board'
 import { countJa, countKana } from './counters'
 import { Rng, hashString } from './rng'
 import type { OrderLine, PlannedCustomer, Segment, Shift, StageConfig } from './types'
@@ -186,7 +187,7 @@ export function generateShift(
     t += rng.int(config.spawnMinMs, config.spawnMaxMs)
   }
 
-  return { seed, config, customers }
+  return { seed, config, customers, board: boardOrder(config, seed) }
 }
 
 /** Flatten an order into the tray shape the player builds: itemId -> count. */

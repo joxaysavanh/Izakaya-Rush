@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { haptic, playSfx, setSfxEnabled, unlockAudio } from '../audio/sfx'
 import { speakJa, stopSpeech, unlockSpeech } from '../audio/speech'
 import { Bubble } from '../components/JaText'
+import { labelTier, type LabelTier } from '../game/board'
 import { ShiftEngine } from '../game/engine'
 import { generateShift } from '../game/orderGen'
 import type { Seat, ShiftResult, StageConfig, VenueId } from '../game/types'
@@ -53,6 +54,20 @@ export function ShiftScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [launch])
 
+  /**
+   * How much help each tile gives, decided once when the shift is built. Read
+   * at render time it would be the same anyway — mastery only moves when a
+   * shift is folded in — but pinning it here guarantees a tile can never
+   * change its face under a thumb that is already moving towards it.
+   */
+  const tiers = useMemo(() => {
+    const out: Record<string, LabelTier> = {}
+    for (const id of engine.shift.board) out[id] = labelTier(id, masteryOf(profile, id))
+    return out
+    // snapshot per shift, exactly like the engine above
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [engine])
+
   useSyncExternalStore(engine.subscribe, engine.getSnapshot, engine.getSnapshot)
 
   const doneRef = useRef(false)
@@ -100,7 +115,8 @@ export function ShiftScreen({
       : null
 
   const trayEntries = Object.entries(engine.tray).filter(([, n]) => n > 0)
-  const tileCount = cfg.tileIds.length
+  const board = engine.shift.board
+  const tileCount = board.length
 
   return (
     <div
@@ -204,9 +220,10 @@ export function ShiftScreen({
         </div>
 
         <div className={`tiles ${tileCount <= 6 ? 'cols-3' : ''}`}>
-          {cfg.tileIds.map((id) => {
+          {board.map((id) => {
             const item = getItem(id)
             const n = engine.tray[id] ?? 0
+            const tier = tiers[id] ?? 'name'
             return (
               <button
                 key={id}
@@ -218,10 +235,17 @@ export function ShiftScreen({
                   .filter(Boolean)
                   .join(' ')}
                 onClick={() => engine.addToTray(id)}
+                aria-label={`${item.ja} · ${item.en}`}
               >
                 {n > 0 && <span className="count-badge">{n}</span>}
-                <span className="emoji">{item.icon}</span>
-                <span className="label">{item.ja}</span>
+                {tier === 'reading' ? (
+                  <span className="emoji reading">{item.kana}</span>
+                ) : (
+                  <>
+                    <span className="emoji">{item.icon}</span>
+                    {tier === 'name' && <span className="label">{item.ja}</span>}
+                  </>
+                )}
               </button>
             )
           })}

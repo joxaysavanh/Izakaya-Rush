@@ -457,6 +457,17 @@
   line-height: 1;
 }
 
+.tile .emoji.reading {
+  font-family: var(--font-round);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  padding: 0 1px;
+}
+
 .tile .label {
   font-size: 10px;
   font-weight: 700;

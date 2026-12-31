@@ -78,6 +78,8 @@ export interface Shift {
   seed: number
   config: StageConfig
   customers: PlannedCustomer[]
+  /** tile order on the counter for this shift — seeded, so a code matches */
+  board: string[]
 }
 
 export type SeatState = 'waiting' | 'served' | 'left' | 'empty'

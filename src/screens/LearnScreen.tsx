@@ -99,6 +99,13 @@ export function LearnScreen({
             ))}
           </>
         )}
+
+        <div className="card tiny muted" style={{ marginTop: 4 }}>
+          覚えるほどラベルが消えます — as a word's dots fill up, its tile drops the
+          kanji, then the picture, and finally shows only the reading. The help goes
+          away word by word, so you end up reading the order instead of matching it.
+          The counter shuffles every shift too.
+        </div>
       </div>
       <div style={{ padding: '0 16px 16px' }}>
         <button className="btn primary" onClick={onStart}>
