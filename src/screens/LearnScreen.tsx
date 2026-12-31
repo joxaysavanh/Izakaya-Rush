@@ -1,12 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { speakJa, unlockSpeech } from '../audio/speech'
 import { unlockAudio } from '../audio/sfx'
+import { MatchQuiz } from '../components/MatchQuiz'
 import { MasteryDots, TopBar } from '../components/ui'
 import { COUNTERS, countJa, countKana, isGotcha } from '../game/counters'
 import type { VenueId } from '../game/types'
 import { VENUES_BY_ID, stageConfig } from '../game/venues'
+import { laoOf } from '../game/lao'
 import { getItem } from '../game/vocab'
-import { masteryOf, type Profile } from '../store/save'
+import { masteryOf, studyBump, type Profile } from '../store/save'
 
 /**
  * 新メニュー — the twenty seconds before the doors open. New words get said
@@ -30,6 +32,14 @@ export function LearnScreen({
   const cfg = stageConfig(venueId, stage)
   const newIds = cfg.newTileIds
   const oldIds = cfg.tileIds.filter((id) => !newIds.includes(id))
+  const [practising, setPractising] = useState(false)
+  const [practised, setPractised] = useState<string | null>(null)
+
+  // the words worth drilling before the doors open: the new ones, or the
+  // shakiest of what is already on the menu when nothing is new
+  const drillIds = newIds.length
+    ? newIds
+    : [...cfg.tileIds].sort((a, b) => masteryOf(profile, a) - masteryOf(profile, b)).slice(0, 6)
 
   useEffect(() => {
     unlockAudio()
@@ -37,6 +47,27 @@ export function LearnScreen({
   }, [])
 
   const counterSet = [...new Set(cfg.tileIds.map((id) => getItem(id).counter))]
+
+  if (practising) {
+    return (
+      <div className="screen fade-in">
+        <TopBar title="ຝຶກກ່ອນເປີດຮ້ານ" sub="Practice · 練習" onBack={() => setPractising(false)} />
+        <div className="scroll">
+          <MatchQuiz
+            items={drillIds.map(getItem)}
+            mode="listen"
+            rounds={Math.max(4, Math.min(10, drillIds.length * 2))}
+            onDone={(right, total) => {
+              setPractising(false)
+              setPractised(total > 0 ? `${right}/${total}` : null)
+            }}
+            onAnswer={(itemId, correct) => studyBump(profile.id, itemId, correct)}
+            onSkip={() => setPractising(false)}
+          />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="screen fade-in">
@@ -107,7 +138,11 @@ export function LearnScreen({
           The counter shuffles every shift too.
         </div>
       </div>
-      <div style={{ padding: '0 16px 16px' }}>
+      <div style={{ padding: '0 16px 16px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <button className="btn" onClick={() => setPractising(true)}>
+          ✏️ ຝຶກຄຳສັບກ່ອນ · Practice these first
+          {practised && <span className="tiny muted"> · last time {practised}</span>}
+        </button>
         <button className="btn primary" onClick={onStart}>
           開店 · Open the doors →
         </button>
@@ -128,6 +163,7 @@ function WordRow({ id, profile }: { id: string; profile: Profile }) {
       <span style={{ flex: 1, minWidth: 0 }}>
         <div className="wja">{item.ja}</div>
         {item.kana !== item.ja && <div className="wkana">{item.kana}</div>}
+        {laoOf(id) && <div className="wlo">{laoOf(id)}</div>}
         <div className="wen">
           {item.en} · {item.romaji}
         </div>

@@ -13,6 +13,15 @@ export interface Venue {
   blurb: string
   /** total stars needed anywhere in the game to unlock this venue */
   unlockStars: number
+  /**
+   * Where this venue sits on the difficulty curve. Defaults to its position in
+   * the list. Set it explicitly for a venue that is listed out of order — the
+   * kitchen is appended last so the measured targets of the shops above it do
+   * not move, but it plays as the second thing you ever touch.
+   */
+  curveRank?: number
+  /** a chef barking at you, rather than a customer ordering */
+  register?: 'polite' | 'kitchen'
   /** exact introduction order of item ids — authoring order IS teaching order */
   teachOrder: string[]
   counters: CounterId[]
@@ -150,7 +159,33 @@ export const VENUES: Venue[] = [
     ],
     theme: { bg1: '#11251c', bg2: '#081310', accent: '#3ed48b', glow: '#a7f3cf' },
   },
+  {
+    id: 'kitchen',
+    ja: '厨房',
+    kana: 'ちゅうぼう',
+    en: "The Chef's Station",
+    icon: '🔪',
+    blurb: 'Not a shop. The boss shouts, you fetch — 〜持ってきて, 〜出して, 〜取って.',
+    unlockStars: 3,
+    curveRank: 1,
+    register: 'kitchen',
+    counters: ['hon', 'ko', 'mai', 'tsu', 'fukuro'],
+    teachOrder: [
+      'kt_negi', 'kt_tamago', 'kt_sara', 'kt_shoyu', 'kt_houchou',
+      'kt_tamanegi', 'kt_ninjin',
+      'kt_butaniku', 'kt_fukin',
+      'kt_jagaimo', 'kt_nabe',
+      'kt_shio', 'kt_daikon',
+      'kt_toriniku', 'kt_abura',
+      'kt_ninniku', 'kt_kome', 'kt_donburi',
+      'kt_shouga', 'kt_gyuniku', 'kt_kyabetsu', 'kt_satou', 'kt_koshou', 'kt_zaru',
+    ],
+    theme: { bg1: '#1d1d22', bg2: '#0c0c0f', accent: '#c9d1d9', glow: '#ffd166' },
+  },
 ]
+
+/** The venues you serve customers in — the main ladder, kitchen excluded. */
+export const SHOP_VENUES = VENUES.filter((v) => v.register !== 'kitchen')
 
 export const VENUES_BY_ID: Record<VenueId, Venue> = Object.fromEntries(
   VENUES.map((v) => [v.id, v]),
@@ -199,8 +234,48 @@ export const ARCHETYPES: Archetype[] = [
   },
 ]
 
+/**
+ * 厨房 — nobody in the kitchen is a customer. The 大将 is the ceiling of
+ * impatience in this game: he speaks fast, waits for nothing, and does not tip,
+ * because you work for him.
+ */
+export const KITCHEN_ARCHETYPES: Archetype[] = [
+  {
+    id: 'taishou', icon: '👨‍🍳', ja: '大将', kana: 'たいしょう',
+    en: 'the boss — barks it once, expects it now',
+    patienceMul: 0.8, rate: 1.15, tipMul: 1.0, itemBias: 0,
+  },
+  {
+    id: 'itamae', icon: '🍣', ja: '板前', kana: 'いたまえ',
+    en: 'the sushi chef — precise, never repeats himself',
+    patienceMul: 0.95, rate: 1.05, tipMul: 1.2, itemBias: 0,
+  },
+  {
+    id: 'senpai', icon: '🧑‍🍳', ja: '先輩', kana: 'せんぱい',
+    en: 'the senior — patient with you, mostly',
+    patienceMul: 1.35, rate: 0.9, tipMul: 1.1, itemBias: -1,
+  },
+  {
+    id: 'okami', icon: '👘', ja: '女将さん', kana: 'おかみさん',
+    en: 'the landlady — runs the floor, asks for several things at once',
+    patienceMul: 1.15, rate: 0.95, tipMul: 1.3, itemBias: 1,
+  },
+  {
+    id: 'arubaito', icon: '🧢', ja: 'バイト', kana: 'バイト',
+    en: 'the part-timer — as lost as you are',
+    patienceMul: 1.5, rate: 0.8, tipMul: 0.9, itemBias: -1,
+  },
+]
+
 /** Which archetypes show up at a given stage — harder customers arrive later. */
-export function archetypesForStage(stage: number): Archetype[] {
+export function archetypesForStage(stage: number, venueId?: VenueId): Archetype[] {
+  if (venueId && VENUES_BY_ID[venueId]?.register === 'kitchen') {
+    const gentle = ['senpai', 'arubaito', 'okami']
+    const allowed = new Set(gentle)
+    if (stage >= 2) allowed.add('itamae')
+    if (stage >= 3) allowed.add('taishou')
+    return KITCHEN_ARCHETYPES.filter((a) => allowed.has(a.id))
+  }
   const gentle = ['obaachan', 'kankoukyaku', 'kodomo', 'jouren']
   const mid = ['gakusei', 'joshikai']
   const hard = ['salaryman', 'kaishain']
@@ -236,7 +311,7 @@ export function stageConfig(venueId: VenueId, stage: number): StageConfig {
 
   // Venue index nudges the whole curve up a little, so izakaya stage 1 is not
   // as gentle as ramen stage 1.
-  const vIdx = VENUES.findIndex((v) => v.id === venueId)
+  const vIdx = venue.curveRank ?? VENUES.findIndex((v) => v.id === venueId)
   const vBump = vIdx * 0.04
 
   const durationSec = Math.round(lerp(70, 115, t))
@@ -278,6 +353,7 @@ export function stageConfig(venueId: VenueId, stage: number): StageConfig {
     stage: s,
     tileIds,
     newTileIds,
+    register: venue.register ?? 'polite',
     durationMs: durationSec * 1000,
     targetRevenue: 0,
     patienceMs: Math.round(patienceSec * 1000),

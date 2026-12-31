@@ -31,6 +31,33 @@ const ENDINGS: Array<{ ja: string; kana: string }> = [
   { ja: 'お願いします', kana: 'おねがいします' },
 ]
 
+/* ------------------------------------------------------------------ *
+ * 厨房 — the kitchen speaks in verbs
+ *
+ * A customer asks a shop for a thing. A chef tells you to do something with
+ * one, and the thing he wants is the object of that verb — so the particle is
+ * the same を, but the sentence ends on a 〜て form instead of 「ください」.
+ * 「長ねぎを二本持ってきて」= bring me two spring onions. Learning to hear the
+ * verb at the end is half of understanding spoken Japanese, and a service
+ * counter never teaches it.
+ * ------------------------------------------------------------------ */
+const KITCHEN_OPENERS: Array<[string, string]> = [
+  ['', ''],
+  ['', ''],
+  ['おい、', 'おい、'],
+  ['次、', 'つぎ、'],
+  ['ちょっと、', 'ちょっと、'],
+]
+
+const KITCHEN_ENDINGS: Array<{ ja: string; kana: string }> = [
+  { ja: '持ってきて', kana: 'もってきて' },
+  { ja: '出して', kana: 'だして' },
+  { ja: '取って', kana: 'とって' },
+  { ja: 'ちょうだい', kana: 'ちょうだい' },
+  { ja: '用意して', kana: 'よういして' },
+  { ja: '持ってきて', kana: 'もってきて' },
+]
+
 /** options that describe how, not what: 「大盛りで」「わさび抜きで」 */
 const MANNER_OPTIONS = new Set(['oomori', 'wasabi_nuki'])
 
@@ -70,14 +97,21 @@ export function expectedQty(maxQty: number): number {
   return choices.reduce((sum, q, i) => sum + q * weights[i], 0) / total
 }
 
-function buildSegments(lines: OrderLine[], rng: Rng): { segments: Segment[]; speech: string } {
+function buildSegments(
+  lines: OrderLine[],
+  rng: Rng,
+  register: StageConfig['register'],
+): { segments: Segment[]; speech: string } {
+  const kitchen = register === 'kitchen'
   const segments: Segment[] = []
-  const [openJa, openKana] = rng.pick(OPENERS)
+  const [openJa, openKana] = rng.pick(kitchen ? KITCHEN_OPENERS : OPENERS)
   if (openJa) segments.push({ ja: openJa, kana: openKana, kind: 'phrase' })
 
   // one order, one habit: either every count is introduced with を or none is,
-  // the way a real speaker is consistent inside a single sentence
-  const useWo = rng.bool(0.4)
+  // the way a real speaker is consistent inside a single sentence. A barked
+  // kitchen order leans on を more often, because the thing is the object of a
+  // verb rather than the topic of a request.
+  const useWo = rng.bool(kitchen ? 0.65 : 0.4)
 
   lines.forEach((line, idx) => {
     const item = getItem(line.itemId)
@@ -96,7 +130,7 @@ function buildSegments(lines: OrderLine[], rng: Rng): { segments: Segment[]; spe
     }
   })
 
-  const ending = rng.pick(ENDINGS)
+  const ending = rng.pick(kitchen ? KITCHEN_ENDINGS : ENDINGS)
   segments.push({ ja: ending.ja, kana: ending.kana, kind: 'phrase' })
 
   const speech = segments.map((s) => s.kana).join('')
@@ -131,7 +165,7 @@ export function generateShift(
   // Mix the stage into the seed so the same seed on a different stage is a
   // different shift, while the same seed + stage is always identical.
   const rng = new Rng(seed ^ hashString(`${config.venueId}:${config.stage}`))
-  const archetypes = archetypesForStage(config.stage)
+  const archetypes = archetypesForStage(config.stage, config.venueId)
 
   const orderables = config.tileIds.filter((id) => getItem(id).kind !== 'option')
   const options = config.tileIds.filter((id) => getItem(id).kind === 'option')
@@ -165,7 +199,7 @@ export function generateShift(
       lines.push({ itemId: optId, qty: 1, counter: getItem(optId).counter, asOption: true })
     }
 
-    const { segments, speech } = buildSegments(lines, rng)
+    const { segments, speech } = buildSegments(lines, rng, config.register)
     const bill = lines.reduce((sum, l) => sum + getItem(l.itemId).price * l.qty, 0)
     // Patience scales with how much work the order is, so a six-item order is
     // not simply impossible. The pressure comes from parallel customers.

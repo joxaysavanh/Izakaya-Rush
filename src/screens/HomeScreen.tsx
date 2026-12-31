@@ -3,7 +3,7 @@ import { Stars } from '../components/ui'
 import { decodeChallenge } from '../game/code'
 import { dailySpec, msUntilNextDaily } from '../game/daily'
 import type { VenueId } from '../game/types'
-import { VENUES, VENUES_BY_ID, STAGES_PER_VENUE } from '../game/venues'
+import { SHOP_VENUES, VENUES_BY_ID, STAGES_PER_VENUE } from '../game/venues'
 import { UNIQUE_WORD_COUNT } from '../game/vocab'
 import {
   addChallenge,
@@ -20,6 +20,7 @@ export type HomeAction =
   | { t: 'challenge'; code: string }
   | { t: 'drill' }
   | { t: 'glossary' }
+  | { t: 'study' }
   | { t: 'settings' }
   | { t: 'rival' }
   | { t: 'profiles' }
@@ -155,7 +156,7 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
 
         {/* ---------------------------- venues ---------------------------- */}
         <div className="section-label">お店 · Venues</div>
-        {VENUES.map((v) => {
+        {SHOP_VENUES.map((v) => {
           const unlocked = isVenueUnlocked(profile, v.id)
           const vs = venueStars(profile, v.id)
           return (
@@ -181,6 +182,23 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
           )
         })}
 
+        {/* -------------------------- kitchen ---------------------------- */}
+        <div className="section-label">厨房 · A different job</div>
+        <KitchenCard profile={profile} onGo={onGo} />
+
+        {/* ----------------------- learn the words ----------------------- */}
+        <div className="section-label">ຮຽນພາສາຍີ່ປຸ່ນ · Learn the words</div>
+        <button className="big-card study" onClick={() => onGo({ t: 'study' })}>
+          <span className="corner">📚</span>
+          <div className="kicker">ຄຳແປພາສາລາວ · in Lao, no timer</div>
+          <h2>ຮຽນຄຳສັບ</h2>
+          <p>
+            All {UNIQUE_WORD_COUNT} words with Lao meanings, every venue open from the start. Hear
+            each one, learn how it is counted, then let it test you. Start here if you are starting
+            from zero.
+          </p>
+        </button>
+
         {/* ---------------------------- extras ---------------------------- */}
         <div className="section-label">練習 · Practice</div>
         <div className="row" style={{ marginBottom: 9 }}>
@@ -202,5 +220,37 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
         </p>
       </div>
     </div>
+  )
+}
+
+/**
+ * 厨房 — the kitchen is not venue number seven. It opens early, next to the
+ * ramen stall, because the language in it is a different language: a chef
+ * telling you to do something, not a customer asking for something. A learner
+ * should meet both early rather than finding verbs after 48 stages of nouns.
+ */
+function KitchenCard({ profile, onGo }: { profile: Profile; onGo: (a: HomeAction) => void }) {
+  const venue = VENUES_BY_ID.kitchen
+  const unlocked = isVenueUnlocked(profile, 'kitchen')
+  const vs = venueStars(profile, 'kitchen')
+  return (
+    <button
+      className={`big-card kitchen ${unlocked ? '' : 'locked'}`}
+      onClick={() => unlocked && onGo({ t: 'venue', venueId: 'kitchen' })}
+    >
+      <span className="corner">{unlocked ? venue.icon : '🔒'}</span>
+      <div className="kicker">動詞で聞く · orders as verbs</div>
+      <h2>
+        {venue.ja}{' '}
+        <span style={{ fontSize: 15 }}>
+          {unlocked ? `★${vs}/${STAGES_PER_VENUE * 3}` : `★${venue.unlockStars} でオープン`}
+        </span>
+      </h2>
+      <p>
+        {unlocked
+          ? '「長ねぎを二本持ってきて」— the boss shouts, you fetch. Same counters, completely different grammar: the verb lands at the end and you have to hear it.'
+          : `Earn ${venue.unlockStars} stars anywhere and the kitchen opens. Learn to take an order from a chef, not a customer.`}
+      </p>
+    </button>
   )
 }

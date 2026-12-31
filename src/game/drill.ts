@@ -47,6 +47,9 @@ export function drillConfig(profile: Profile): StageConfig | null {
     stage: 1,
     tileIds,
     newTileIds: [],
+    // the drill borrows a venue's words, so it has to borrow its voice too —
+    // kitchen words drilled with 「ください」would teach the wrong sentence
+    register: VENUES_BY_ID[bestVenue].register ?? 'polite',
     durationMs: 100000,
     targetRevenue: 0,
     patienceMs: 26000,

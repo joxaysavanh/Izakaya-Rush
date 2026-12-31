@@ -15,6 +15,7 @@ import { ProfileScreen } from './screens/ProfileScreen'
 import { ResultScreen } from './screens/ResultScreen'
 import { RivalScreen } from './screens/RivalScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { StudyScreen } from './screens/StudyScreen'
 import { ShiftScreen, type ShiftLaunch } from './screens/ShiftScreen'
 import { StageScreen } from './screens/StageScreen'
 import {
@@ -38,6 +39,7 @@ type Route =
   | { s: 'result'; result: ShiftResult; launch: ShiftLaunch }
   | { s: 'dailyDone' }
   | { s: 'glossary' }
+  | { s: 'study' }
   | { s: 'settings' }
   | { s: 'rival' }
 
@@ -172,6 +174,9 @@ export default function App() {
       case 'glossary':
         setRoute({ s: 'glossary' })
         break
+      case 'study':
+        setRoute({ s: 'study' })
+        break
       case 'settings':
         setRoute({ s: 'settings' })
         break
@@ -272,6 +277,10 @@ export default function App() {
 
       {route.s === 'glossary' && (
         <GlossaryScreen profile={profile} onBack={() => setRoute({ s: 'home' })} />
+      )}
+
+      {route.s === 'study' && (
+        <StudyScreen profile={profile} onBack={() => setRoute({ s: 'home' })} />
       )}
 
       {route.s === 'settings' && (

@@ -210,6 +210,45 @@ const KONBINI: VocabItem[] = [
   I('spoon', 'スプーン', 'スプーン', 'supūn', 'spoon', '🥄', 'hon', 0, 'option'),
 ]
 
+/* ------------------------------------------------------------------ *
+ * 厨房 — The chef's station
+ *
+ * Not a shop. The 大将 barks for ingredients and equipment, and the
+ * sentences are built from verbs rather than 「ください」: 持ってきて,
+ * 出して, 取って, 用意して. That is the half of the language a service
+ * counter never teaches you.
+ *
+ * The counters here are chosen to break assumptions: a plate is 枚, not
+ * 皿, when you are handing over the plate itself rather than a serving
+ * on it — and a cloth is 枚 for the same reason.
+ * ------------------------------------------------------------------ */
+const KITCHEN: VocabItem[] = [
+  I('kt_negi', '長ねぎ', 'ながねぎ', 'naganegi', 'spring onion', '🌱', 'hon', 120, 'food'),
+  I('kt_tamago', '卵', 'たまご', 'tamago', 'egg', '🥚', 'ko', 30, 'food'),
+  I('kt_sara', 'お皿', 'おさら', 'osara', 'plate', '🍽️', 'mai', 0, 'goods'),
+  I('kt_shoyu', '醤油', 'しょうゆ', 'shōyu', 'soy sauce', '🍶', 'hon', 300, 'food'),
+  I('kt_houchou', '包丁', 'ほうちょう', 'hōchō', 'kitchen knife', '🔪', 'hon', 0, 'goods'),
+  I('kt_tamanegi', '玉ねぎ', 'たまねぎ', 'tamanegi', 'onion', '🧅', 'ko', 80, 'food'),
+  I('kt_ninjin', 'にんじん', 'にんじん', 'ninjin', 'carrot', '🥕', 'hon', 70, 'food'),
+  I('kt_butaniku', '豚肉', 'ぶたにく', 'butaniku', 'pork', '🥓', 'mai', 180, 'food'),
+  I('kt_fukin', 'ふきん', 'ふきん', 'fukin', 'kitchen cloth', '🧽', 'mai', 0, 'goods'),
+  I('kt_jagaimo', 'じゃがいも', 'じゃがいも', 'jagaimo', 'potato', '🥔', 'ko', 60, 'food'),
+  I('kt_nabe', '鍋', 'なべ', 'nabe', 'pot', '🍲', 'ko', 0, 'goods'),
+  I('kt_shio', '塩', 'しお', 'shio', 'salt', '🧂', 'tsu', 50, 'food'),
+  I('kt_daikon', '大根', 'だいこん', 'daikon', 'daikon radish', '🥬', 'hon', 150, 'food'),
+  I('kt_toriniku', '鶏肉', 'とりにく', 'toriniku', 'chicken', '🍗', 'tsu', 200, 'food'),
+  I('kt_abura', '油', 'あぶら', 'abura', 'cooking oil', '🫗', 'hon', 250, 'food'),
+  I('kt_ninniku', 'にんにく', 'にんにく', 'ninniku', 'garlic', '🧄', 'tsu', 40, 'food'),
+  I('kt_kome', 'お米', 'おこめ', 'okome', 'uncooked rice', '🌾', 'fukuro', 900, 'food'),
+  I('kt_donburi', '丼', 'どんぶり', 'donburi', 'large bowl', '🥣', 'ko', 0, 'goods'),
+  I('kt_shouga', '生姜', 'しょうが', 'shōga', 'ginger', '🫚', 'tsu', 60, 'food'),
+  I('kt_gyuniku', '牛肉', 'ぎゅうにく', 'gyūniku', 'beef', '🥩', 'mai', 400, 'food'),
+  I('kt_kyabetsu', 'キャベツ', 'キャベツ', 'kyabetsu', 'cabbage', '🥬', 'ko', 180, 'food'),
+  I('kt_satou', '砂糖', 'さとう', 'satō', 'sugar', '🥄', 'fukuro', 70, 'food'),
+  I('kt_koshou', 'こしょう', 'こしょう', 'koshō', 'pepper', '🌶️', 'hon', 90, 'food'),
+  I('kt_zaru', 'ざる', 'ざる', 'zaru', 'strainer', '🧺', 'ko', 0, 'goods'),
+]
+
 export const ALL_ITEMS: VocabItem[] = [
   ...RAMEN,
   ...IZAKAYA,
@@ -217,6 +256,7 @@ export const ALL_ITEMS: VocabItem[] = [
   ...SUSHI,
   ...BAKERY,
   ...KONBINI,
+  ...KITCHEN,
 ]
 
 export const ITEMS_BY_ID: Record<string, VocabItem> = Object.fromEntries(
@@ -236,6 +276,7 @@ export const VENUE_ITEM_POOLS = {
   sushi: SUSHI,
   bakery: BAKERY,
   konbini: KONBINI,
+  kitchen: KITCHEN,
 } as const
 
 /** Distinct vocabulary words across every venue (ids are per-venue, words repeat). */

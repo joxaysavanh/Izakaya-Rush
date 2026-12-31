@@ -240,6 +240,28 @@ export function recordResult(profileId: string, result: ShiftResult) {
   persist()
 }
 
+/**
+ * Fold one study-quiz answer into mastery.
+ *
+ * Studying is real evidence that you know a word, but it is weaker evidence
+ * than serving it correctly with a customer's patience draining — there is no
+ * clock and the answer is one of four. So a right answer nudges upward and is
+ * capped just below the threshold at which a tile loses its label in a shift
+ * (see board.ts): flashcards can carry you to the edge of that line, but only
+ * the floor can take you over it. A wrong answer costs the same either way,
+ * because not knowing a word is not knowing a word.
+ */
+const STUDY_CEILING = 2.9
+
+export function studyBump(profileId: string, itemId: string, correct: boolean) {
+  const p = data.profiles.find((x) => x.id === profileId)
+  if (!p) return
+  const cur = p.mastery[itemId] ?? 1.5
+  const next = correct ? Math.min(Math.max(cur, 0) + 0.2, Math.max(cur, STUDY_CEILING)) : cur - 0.3
+  p.mastery[itemId] = Math.max(0, Math.min(5, next))
+  persist()
+}
+
 export function recordDaily(profileId: string, rec: DailyRecord) {
   const p = data.profiles.find((x) => x.id === profileId)
   if (!p) return

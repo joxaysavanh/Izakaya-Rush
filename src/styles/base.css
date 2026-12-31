@@ -17,6 +17,9 @@
   --font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic',
     system-ui, sans-serif;
   --font-round: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', var(--font-ja);
+  /* Lao: iOS ships Lao Sangam MN, Windows ships Leelawadee/Lao UI, Android Noto */
+  --font-lo: 'Noto Sans Lao', 'Lao Sangam MN', 'Phetsarath OT', 'Leelawadee UI',
+    'Lao UI', var(--font-ja);
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
 }

@@ -184,6 +184,7 @@ export function ShiftScreen({
             seat={seat}
             elapsed={engine.elapsed}
             bubbleMode={cfg.bubbleMode}
+            register={cfg.register}
             furigana={cfg.furigana === 'forced' ? true : settings.furigana}
             onServe={() => engine.serve(seat.index)}
             onReplay={() => engine.replay(seat.index)}
@@ -257,7 +258,9 @@ export function ShiftScreen({
         <div className="overlay">
           <div>
             <div className="countdown">{Math.max(1, Math.ceil(engine.countdownMs / 1000))}</div>
-            <div className="muted tiny">いらっしゃいませ！</div>
+            <div className="muted tiny">
+              {cfg.register === 'kitchen' ? '仕込み、始めるぞ！' : 'いらっしゃいませ！'}
+            </div>
           </div>
         </div>
       )}
@@ -297,10 +300,17 @@ export function ShiftScreen({
   )
 }
 
+/** What they say when you get it right, and when they give up on you. */
+const CHATTER = {
+  polite: { ok: 'ありがとう！', gone: 'もういい！' },
+  kitchen: { ok: 'よし！', gone: '遅い！' },
+} as const
+
 function SeatCard({
   seat,
   elapsed,
   bubbleMode,
+  register,
   furigana,
   onServe,
   onReplay,
@@ -308,12 +318,15 @@ function SeatCard({
   seat: Seat
   elapsed: number
   bubbleMode: 'always' | 'delayed' | 'none'
+  register: StageConfig['register']
   furigana: boolean
   onServe: () => void
   onReplay: () => void
 }) {
   if (!seat.customer) {
-    return <div className="seat empty">空席</div>
+    return (
+      <div className="seat empty">{register === 'kitchen' ? '手すき' : '空席'}</div>
+    )
   }
 
   const c = seat.customer
@@ -346,13 +359,13 @@ function SeatCard({
       {seat.state === 'served' ? (
         <div className="bubble">
           <span className="seg phrase">
-            <span className="main">ありがとう！</span>
+            <span className="main">{CHATTER[register].ok}</span>
           </span>
         </div>
       ) : seat.state === 'left' ? (
         <div className="bubble">
           <span className="seg phrase">
-            <span className="main">もういい！</span>
+            <span className="main">{CHATTER[register].gone}</span>
           </span>
         </div>
       ) : (

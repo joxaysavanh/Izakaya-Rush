@@ -1,6 +1,13 @@
 import type { CounterId } from './counters'
 
-export type VenueId = 'ramen' | 'izakaya' | 'kissaten' | 'sushi' | 'bakery' | 'konbini'
+export type VenueId =
+  | 'ramen'
+  | 'izakaya'
+  | 'kissaten'
+  | 'sushi'
+  | 'bakery'
+  | 'konbini'
+  | 'kitchen'
 
 /** A single "N of X" clause in an order. */
 export interface OrderLine {
@@ -65,6 +72,12 @@ export interface StageConfig {
   minLines: number
   maxLines: number
   maxQty: number
+  /**
+   * Which language the orders are spoken in. 'polite' is a customer asking a
+   * shop for something (〜ください); 'kitchen' is a chef telling you to do
+   * something (〜持ってきて). Different grammar, same engine.
+   */
+  register: 'polite' | 'kitchen'
   /** 'always' = bubble with the audio, 'delayed' = audio first, 'none' = listening only */
   bubbleMode: 'always' | 'delayed' | 'none'
   bubbleDelayMs: number

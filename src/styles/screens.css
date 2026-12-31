@@ -664,3 +664,346 @@ input[type='range'] {
   padding: 26px 14px;
   line-height: 1.6;
 }
+
+
+/* ================================================================== *
+ * ຮຽນຄຳສັບ — study, flashcards and the matching quiz
+ *
+ * Lao script stacks vowels and tone marks above and below the
+ * consonant, so it needs more line-height than Latin or kana and must
+ * never be given letter-spacing — that pulls the marks off the letter.
+ * ================================================================== */
+
+.lo,
+.wlo,
+.fc-lo,
+.qc-lo,
+.quiz-lo,
+.qr-lo {
+  font-family: var(--font-lo);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.wlo {
+  font-size: 12.5px;
+  color: var(--glow);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.big-card.study {
+  background: linear-gradient(135deg, #123a2a, #0c1a18);
+}
+
+/* uppercase and wide tracking are fine for Latin kickers, wrong for Lao */
+.big-card.study .kicker {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-lo);
+  font-size: 11.5px;
+}
+
+.big-card.study h2 {
+  font-family: var(--font-lo);
+  line-height: 1.6;
+}
+
+/* ----------------------------- flashcards ------------------------- */
+
+.study-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0 10px;
+}
+
+.study-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.study-fill {
+  height: 100%;
+  background: var(--glow);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.flashcard {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  padding: 22px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  min-height: 250px;
+  justify-content: center;
+}
+
+.fc-icon {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.fc-ja {
+  font-family: var(--font-round);
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.fc-kana {
+  font-size: 15px;
+  color: var(--glow);
+}
+
+.fc-romaji {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.fc-rule {
+  width: 54px;
+  height: 1px;
+  background: var(--line);
+  margin: 12px 0 9px;
+}
+
+.fc-lo {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+.fc-en {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.fc-hint {
+  font-family: var(--font-lo);
+  font-size: 11.5px;
+  color: var(--faint);
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.fc-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+/* -------------------------------- quiz ---------------------------- */
+
+.quiz {
+  padding-top: 4px;
+}
+
+.quiz-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quiz-bar .spacer {
+  flex: 1;
+}
+
+.quiz-skip {
+  font-family: var(--font-lo);
+  text-decoration: underline;
+}
+
+.quiz-prompt {
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 14px;
+}
+
+.quiz-speak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.quiz-speak .tiny {
+  font-family: var(--font-lo);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.quiz-ja {
+  font-family: var(--font-round);
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.quiz-kana {
+  font-size: 14px;
+  color: var(--glow);
+}
+
+.quiz-lo {
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.quiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-choices.stack {
+  grid-template-columns: 1fr;
+}
+
+.quiz-choice {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 86px;
+  transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.quiz-choices.stack .quiz-choice {
+  min-height: 0;
+  padding: 13px 14px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.quiz-choice:active {
+  transform: scale(0.96);
+}
+
+.quiz-choice.right {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 28%, transparent);
+}
+
+.quiz-choice.wrong {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 28%, transparent);
+}
+
+.quiz-choice.dim {
+  opacity: 0.4;
+}
+
+.qc-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.qc-ja {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+.qc-lo {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ------------------------------ reveal ---------------------------- */
+
+.quiz-reveal {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  animation: fade-in 0.18s ease;
+}
+
+.quiz-reveal.ok {
+  border-color: color-mix(in srgb, var(--good) 55%, var(--line));
+}
+
+.quiz-reveal.no {
+  border-color: color-mix(in srgb, var(--bad) 55%, var(--line));
+}
+
+.qr-head {
+  font-family: var(--font-lo);
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.quiz-reveal.ok .qr-head {
+  color: var(--good);
+}
+
+.quiz-reveal.no .qr-head {
+  color: var(--bad);
+}
+
+.qr-word {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.qr-icon {
+  font-size: 34px;
+  line-height: 1;
+  flex: none;
+}
+
+.qr-lo {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--glow);
+  margin-top: 2px;
+}
+
+.big-card.kitchen {
+  background: linear-gradient(135deg, #26262c, #101014);
+}
+
+.big-card.locked {
+  opacity: 0.55;
+}
