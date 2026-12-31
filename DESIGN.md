@@ -130,9 +130,37 @@ there is a second, separate thing in the app, deliberately outside the loop:
   read the Lao. The same component runs before a stage, on the words that stage
   introduces, because reading a list once does not stick.
 
-Meanings, not readings: pronunciation is taught by the 🔊 button and the
-romaji. A Lao transliteration of なまビール would teach a Lao approximation of
-Japanese rather than Japanese.
+### ການອ່ານເປັນອັກສອນລາວ — the Lao reading line
+
+`shōyu rāmen` is no more readable than しょうゆラーメン to someone who has never
+read the Latin alphabet for a living. So under the kana and the romaji there is
+a third line, `src/game/laoKana.ts`, which writes the reading in Lao letters:
+ໂສຢຸລາເມັງ. It is generated, not authored — 168 hand-written transliterations
+would rot the moment a word is added.
+
+It is a pronunciation aid and it is openly lossy. Lao has no /g/, /dz/ or /ts/,
+so the scheme leans on the contrast Lao and Thai already use for Japanese:
+**aspiration carries voicing**. か is ຄະ and が is ກະ; た is ທະ and だ is ດະ.
+Palatals collapse onto the letters Lao has — し/しゃ → ສ, ち/ちゃ → ຈ, じ → ຊ,
+に+glide → ຍ — so しょ and そ both come out ໂສະ, a real collision and a rare one.
+Other consonants keep the glide through the ຽ vowels, which is why 餃子 reads
+ກຽວຊະ, very nearly the ກ່ຽວຊ່າ a Lao speaker already says.
+
+Two things it is strict about, because they are where a beginner loses the word:
+
+- **Length.** ー, おう/うう, えい and おお all lengthen. ラーメン is ລາເມັງ, not ລະເມັງ.
+- **Finals.** ん takes its nasal from what follows, as Lao spelling would — ງ by
+  default, ນ before coronals, ມ before labials. っ becomes a final ກ/ດ/ບ. So
+  三杯 is ສັມບາຍ and 三皿 is ສັນສະລະ, which is exactly the difference a learner
+  needs to hear.
+
+`npm run lao-check` prints every word and every counter phrase through it, so
+the whole thing can be proofread in one pass, and fails on a set of known-good
+cases if the rules drift.
+
+The line is muted where the meaning is not: the meaning is what the eye should
+land on, the reading is a crutch for the mouth. The kana stays above it, always
+— the kana is what they are here to learn.
 
 A study answer nudges mastery but is capped just below the threshold at which a
 tile drops its label in a shift (`STUDY_CEILING`, see below). Flashcards carry

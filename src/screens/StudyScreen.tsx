@@ -5,6 +5,7 @@ import { MatchQuiz } from '../components/MatchQuiz'
 import { MasteryDots, TopBar } from '../components/ui'
 import { COUNTERS, countJa, countKana } from '../game/counters'
 import { laoOf } from '../game/lao'
+import { laoReading } from '../game/laoKana'
 import { VENUES } from '../game/venues'
 import { VENUE_ITEM_POOLS, type VocabItem } from '../game/vocab'
 import { masteryOf, studyBump, type Profile } from '../store/save'
@@ -116,6 +117,7 @@ function Deck({
           <div className="fc-ja">{item.ja}</div>
           {item.kana !== item.ja && <div className="fc-kana">{item.kana}</div>}
           <div className="fc-romaji">{item.romaji}</div>
+          <div className="fc-lokana lokana">{laoReading(item.kana)}</div>
 
           {shown ? (
             <>
@@ -143,13 +145,14 @@ function Deck({
             {[1, 2, 3, 6, 8].map((n) => (
               <button
                 key={n}
-                className="pill"
+                className="pill count-chip"
                 onClick={() => speakJa(`${item.kana}、${countKana(n, item.counter)}`, { rate: 0.85 })}
               >
                 {countJa(n, item.counter)}
                 <span className="muted" style={{ fontWeight: 400, fontSize: 10 }}>
                   {countKana(n, item.counter)}
                 </span>
+                <span className="lokana">{laoReading(countKana(n, item.counter))}</span>
               </button>
             ))}
           </div>

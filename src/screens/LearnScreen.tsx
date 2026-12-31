@@ -7,6 +7,7 @@ import { COUNTERS, countJa, countKana, isGotcha } from '../game/counters'
 import type { VenueId } from '../game/types'
 import { VENUES_BY_ID, stageConfig } from '../game/venues'
 import { laoOf } from '../game/lao'
+import { laoReading } from '../game/laoKana'
 import { getItem } from '../game/vocab'
 import { masteryOf, studyBump, type Profile } from '../store/save'
 
@@ -163,6 +164,7 @@ function WordRow({ id, profile }: { id: string; profile: Profile }) {
       <span style={{ flex: 1, minWidth: 0 }}>
         <div className="wja">{item.ja}</div>
         {item.kana !== item.ja && <div className="wkana">{item.kana}</div>}
+        <div className="lokana">{laoReading(item.kana)}</div>
         {laoOf(id) && <div className="wlo">{laoOf(id)}</div>}
         <div className="wen">
           {item.en} · {item.romaji}

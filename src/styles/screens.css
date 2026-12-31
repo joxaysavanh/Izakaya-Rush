@@ -1007,3 +1007,45 @@ input[type='range'] {
 .big-card.locked {
   opacity: 0.55;
 }
+
+/* ------------------------------------------------------------------ *
+ * ການອ່ານເປັນອັກສອນລາວ — the Lao reading line
+ *
+ * Sits under the kana and the romaji, never instead of them. Muted, because
+ * it is a crutch for the sound: the meaning (.wlo / .fc-lo, in --glow) is
+ * what the eye should land on first. No letter-spacing, ever — Lao tone
+ * marks sit above the consonant and tracking pulls them off it.
+ * ------------------------------------------------------------------ */
+.lokana {
+  font-family: var(--font-lo);
+  letter-spacing: 0;
+  line-height: 1.6;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fc-lokana {
+  font-size: 15px;
+  color: var(--glow);
+  opacity: 0.8;
+}
+
+.pill .lokana {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* The counting row carries three lines per number — 三杯 / さんばい / ສັມບາຍ —
+   so its chips stack instead of running on, and never shrink below the text. */
+.count-chip {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 5px 9px 6px;
+  border-radius: 14px;
+  line-height: 1.35;
+}

@@ -3,6 +3,7 @@ import { playSfx } from '../audio/sfx'
 import { speakJa } from '../audio/speech'
 import { COUNTERS, countJa, countKana } from '../game/counters'
 import { laoOf } from '../game/lao'
+import { laoReading } from '../game/laoKana'
 import type { VocabItem } from '../game/vocab'
 
 /**
@@ -192,6 +193,7 @@ export function MatchQuiz({
             <span>
               <div className="wja">{q.target.ja}</div>
               {q.target.kana !== q.target.ja && <div className="wkana">{q.target.kana}</div>}
+              <div className="lokana">{laoReading(q.target.kana)}</div>
               <div className="qr-lo">{laoOf(q.target.id)}</div>
               <div className="tiny muted">
                 {q.target.romaji} · {q.target.en}

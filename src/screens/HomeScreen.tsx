@@ -193,9 +193,9 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
           <div className="kicker">ຄຳແປພາສາລາວ · in Lao, no timer</div>
           <h2>ຮຽນຄຳສັບ</h2>
           <p>
-            All {UNIQUE_WORD_COUNT} words with Lao meanings, every venue open from the start. Hear
-            each one, learn how it is counted, then let it test you. Start here if you are starting
-            from zero.
+            All {UNIQUE_WORD_COUNT} words with Lao meanings and Lao readings, every venue open from
+            the start. Hear each one, read it in your own alphabet, learn how it is counted, then
+            let it test you. Start here if you are starting from zero.
           </p>
         </button>
 

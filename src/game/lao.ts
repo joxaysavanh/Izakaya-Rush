@@ -10,10 +10,10 @@ import type { CounterId } from './counters'
  * extend, and a missing entry degrades to the English gloss rather than
  * breaking a screen.
  *
- * These are meanings, not readings. How a word is *pronounced* is taught by the
- * 🔊 button and the romaji, which is the honest way round — a Lao
- * transliteration of なまビール would teach a Lao approximation of Japanese
- * rather than Japanese.
+ * These are meanings only. The *reading* of a word is generated, not stored —
+ * see laoKana.ts, which writes a kana string in Lao letters. Keeping the two
+ * apart matters: a meaning is a translation choice a human has to make, a
+ * reading is a rule a machine should apply the same way every time.
  */
 export const LO_ITEMS: Record<string, string> = {
   /* ---------------- 屋台ラーメン — ຮ້ານລາເມັງແຄມທາງ ---------------- */

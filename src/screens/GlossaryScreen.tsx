@@ -3,6 +3,7 @@ import { speakJa } from '../audio/speech'
 import { MasteryDots, TopBar } from '../components/ui'
 import { ALL_COUNTER_IDS, COUNTERS, countJa, countKana, isGotcha } from '../game/counters'
 import { laoOf } from '../game/lao'
+import { laoReading } from '../game/laoKana'
 import { VENUES } from '../game/venues'
 import { VENUE_ITEM_POOLS } from '../game/vocab'
 import { masteryOf, type Profile } from '../store/save'
@@ -39,6 +40,7 @@ export function GlossaryScreen({ profile, onBack }: { profile: Profile; onBack: 
               <span style={{ flex: 1, minWidth: 0 }}>
                 <div className="wja">{item.ja}</div>
                 {item.kana !== item.ja && <div className="wkana">{item.kana}</div>}
+                <div className="lokana">{laoReading(item.kana)}</div>
                 {laoOf(item.id) && <div className="wlo">{laoOf(item.id)}</div>}
                 <div className="wen">
                   {item.en} · {item.romaji} · ¥{item.price}

@@ -11,7 +11,8 @@
     "icons": "node scripts/make-icons.mjs",
     "calibrate": "node scripts/run-ts.mjs scripts/calibrate.mts",
     "balance": "node scripts/run-ts.mjs scripts/balance-report.mts",
-    "sentences": "node scripts/run-ts.mjs scripts/sentences.mts"
+    "sentences": "node scripts/run-ts.mjs scripts/sentences.mts",
+    "lao-check": "node scripts/run-ts.mjs scripts/lao-check.mts"
   },
   "dependencies": {
     "react": "^19.1.0",
