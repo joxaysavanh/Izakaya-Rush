@@ -29,30 +29,33 @@ iPhone while developing.
 The app has to be served over HTTPS for the Home Screen install and the service worker to work, so
 pick one of these. Both are free.
 
-### Option A — GitHub Pages
+### Option A — GitHub Pages (set up already)
 
-Create an empty GitHub repository, then from this folder:
+The repository is wired to <https://github.com/joxaysavanh/Izakaya-Rush> and
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes on every push
+to `main`. You never have to build by hand: the workflow sets `BASE_PATH` from the repository name,
+so the site lands at the right sub-path even if the repo is renamed.
 
 ```powershell
-git init; git add -A; git commit -m "izakaya rush"
+git push -u origin main
+```
+
+Then once, in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The
+first deploy takes about a minute and the game is live at:
+
+<https://joxaysavanh.github.io/Izakaya-Rush/>
+
+Every later `git push` re-deploys it.
+
+To build the exact same thing locally — useful for checking the sub-path before pushing:
+
+```powershell
+$env:BASE_PATH = "/Izakaya-Rush/"; npm run build
 ```
 
 ```powershell
-git remote add origin https://github.com/<you>/izakaya-rush.git; git push -u origin main
+$env:BASE_PATH = "/Izakaya-Rush/"; npm run preview
 ```
-
-Build with the repository name as the base path and publish `dist/` to the `gh-pages` branch:
-
-```powershell
-$env:BASE_PATH = "/izakaya-rush/"; npm run build
-```
-
-```powershell
-npx gh-pages -d dist
-```
-
-In the repository's **Settings → Pages**, set the source to the `gh-pages` branch. The game lands
-at `https://<you>.github.io/izakaya-rush/`.
 
 ### Option B — Netlify drop (no git at all)
 
