@@ -166,6 +166,41 @@ A study answer nudges mastery but is capped just below the threshold at which a
 tile drops its label in a shift (`STUDY_CEILING`, see below). Flashcards carry
 you to the edge of that line; only the floor takes you over it.
 
+### ຮຽນປະໂຫຍກ — the phrase section
+
+The word section teaches 162 things you can put on a tray. None of them is a
+sentence, and a learner who knows ビール hears 「すみません、ビールを二杯ください」
+as noise with one familiar word in it. The frame — the opener, the を, the
+ください — was doing all the grammatical work and was taught nowhere.
+
+So `src/game/phrases.ts` is the frame, in three parts:
+
+- **注文** — the openers (すみません / あのー / えーと), the three particles the
+  generator uses (を / と / で) and the three endings (ください / お願いします /
+  もらえますか).
+- **厨房** — the chef's openers (おい / 次 / ちょっと) and the five verbs
+  (持ってきて / 出して / 取って / ちょうだい / 用意して). This is the register
+  difference stated outright: a customer asks for a **thing**, a chef tells you
+  to **do** something, so the sentence ends on a verb and you have to listen to
+  the end of it.
+- **店の声** — いらっしゃいませ, ありがとう, もういい, よし, 遅い, 空席, 手すき.
+  Strings a player reads every single shift and has never been told the meaning
+  of, which is a strange thing to leave untranslated in a teaching game.
+
+**A sentence is shown as its seams, not as a rule.** `PatternStrip` draws each
+slot as its own chip — colour-coded by job, each one tappable and speakable on
+its own, with the whole sentence sayable joined up. The thing a beginner cannot
+do yet is hear where one part ends and the next begins, so that is the thing
+the component draws. The same strip appears in compact form on the pre-shift
+screen, as a reminder of the shape the words are about to arrive in.
+
+**Nothing here is invented for the lesson.** `npm run phrase-check` reads the
+generator's own opener and ending tables and the shift screen's source, and
+fails if the phrase section teaches something the game never says — or if the
+game grows a phrase nothing teaches. Teaching a phrase the player will never
+hear would be worse than teaching nothing, and a lesson that silently drifts
+out of sync with the game is the same bug a year later.
+
 ### The crutches come off as you learn
 
 The bubble said 枝豆 and the tile said 枝豆 — a shape match, no comprehension

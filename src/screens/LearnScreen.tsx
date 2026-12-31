@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { speakJa, unlockSpeech } from '../audio/speech'
 import { unlockAudio } from '../audio/sfx'
 import { MatchQuiz } from '../components/MatchQuiz'
+import { PatternStrip } from '../components/PatternStrip'
 import { MasteryDots, TopBar } from '../components/ui'
 import { COUNTERS, countJa, countKana, isGotcha } from '../game/counters'
 import type { VenueId } from '../game/types'
 import { VENUES_BY_ID, stageConfig } from '../game/venues'
 import { laoOf } from '../game/lao'
 import { laoReading } from '../game/laoKana'
+import { KITCHEN_PATTERN, ORDER_PATTERN } from '../game/phrases'
 import { getItem } from '../game/vocab'
 import { masteryOf, studyBump, type Profile } from '../store/save'
 
@@ -74,6 +76,16 @@ export function LearnScreen({
     <div className="screen fade-in">
       <TopBar title="新メニュー" sub={`${venue.ja} ${stage}`} onBack={onBack} />
       <div className="scroll">
+        <div className="section-label lo">
+          {cfg.register === 'kitchen'
+            ? 'ຮູບປະໂຫຍກ · How he will say it'
+            : 'ຮູບປະໂຫຍກ · How they will say it'}
+        </div>
+        <PatternStrip
+          pattern={cfg.register === 'kitchen' ? KITCHEN_PATTERN : ORDER_PATTERN}
+          compact
+        />
+
         {newIds.length > 0 && (
           <>
             <div className="section-label">新しい言葉 · New words ({newIds.length})</div>

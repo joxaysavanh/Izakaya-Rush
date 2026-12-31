@@ -21,6 +21,7 @@ export type HomeAction =
   | { t: 'drill' }
   | { t: 'glossary' }
   | { t: 'study' }
+  | { t: 'phrases' }
   | { t: 'settings' }
   | { t: 'rival' }
   | { t: 'profiles' }
@@ -187,7 +188,7 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
         <KitchenCard profile={profile} onGo={onGo} />
 
         {/* ----------------------- learn the words ----------------------- */}
-        <div className="section-label">ຮຽນພາສາຍີ່ປຸ່ນ · Learn the words</div>
+        <div className="section-label lo">ຮຽນພາສາຍີ່ປຸ່ນ · Learn Japanese</div>
         <button className="big-card study" onClick={() => onGo({ t: 'study' })}>
           <span className="corner">📚</span>
           <div className="kicker">ຄຳແປພາສາລາວ · in Lao, no timer</div>
@@ -196,6 +197,17 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
             All {UNIQUE_WORD_COUNT} words with Lao meanings and Lao readings, every venue open from
             the start. Hear each one, read it in your own alphabet, learn how it is counted, then
             let it test you. Start here if you are starting from zero.
+          </p>
+        </button>
+
+        <button className="big-card phrases" onClick={() => onGo({ t: 'phrases' })}>
+          <span className="corner">💬</span>
+          <div className="kicker">ປະໂຫຍກ · the sentence, not the word</div>
+          <h2>ຮຽນປະໂຫຍກ</h2>
+          <p>
+            すみません · を · ください · 持ってきて — the frame an order arrives in, the verbs the
+            chef barks, and the words the shift shouts at you. Every one of them something the game
+            really says.
           </p>
         </button>
 

@@ -85,6 +85,16 @@ const LABIAL = 'ばびぶべぼぱぴぷぺぽまみむめも'
 const STOP_K = 'かきくけこがぎぐげご'
 const STOP_P = 'ぱぴぷぺぽばびぶべぼ'
 
+/** Japanese punctuation, in the shapes a Lao reader expects. */
+const PUNCTUATION: Record<string, string> = {
+  '、': ', ',
+  '。': '.',
+  '！': '!',
+  '？': '?',
+  '・': ' ',
+  '　': ' ',
+}
+
 function katakanaToHiragana(s: string): string {
   let out = ''
   for (const ch of s) {
@@ -123,8 +133,8 @@ export function laoReading(kana: string): string {
     const base = MORA[ch]
 
     if (!base) {
-      // 、。・ and anything else we do not read
-      out += ch === '・' ? ' ' : ch
+      // punctuation gets its Lao-script equivalent; anything else passes through
+      out += PUNCTUATION[ch] ?? ch
       i += 1
       continue
     }

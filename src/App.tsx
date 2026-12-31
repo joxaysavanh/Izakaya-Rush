@@ -11,6 +11,7 @@ import { VENUES_BY_ID } from './game/venues'
 import { GlossaryScreen } from './screens/GlossaryScreen'
 import { HomeScreen, type HomeAction } from './screens/HomeScreen'
 import { LearnScreen } from './screens/LearnScreen'
+import { PhraseScreen } from './screens/PhraseScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
 import { ResultScreen } from './screens/ResultScreen'
 import { RivalScreen } from './screens/RivalScreen'
@@ -40,6 +41,7 @@ type Route =
   | { s: 'dailyDone' }
   | { s: 'glossary' }
   | { s: 'study' }
+  | { s: 'phrases' }
   | { s: 'settings' }
   | { s: 'rival' }
 
@@ -177,6 +179,9 @@ export default function App() {
       case 'study':
         setRoute({ s: 'study' })
         break
+      case 'phrases':
+        setRoute({ s: 'phrases' })
+        break
       case 'settings':
         setRoute({ s: 'settings' })
         break
@@ -282,6 +287,8 @@ export default function App() {
       {route.s === 'study' && (
         <StudyScreen profile={profile} onBack={() => setRoute({ s: 'home' })} />
       )}
+
+      {route.s === 'phrases' && <PhraseScreen onBack={() => setRoute({ s: 'home' })} />}
 
       {route.s === 'settings' && (
         <SettingsScreen

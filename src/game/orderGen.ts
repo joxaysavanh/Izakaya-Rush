@@ -8,7 +8,7 @@ import { getItem } from './vocab'
 /** mastery(itemId) -> 0..5; weak words get pulled into orders more often */
 export type MasteryLookup = (itemId: string) => number
 
-const OPENERS: Array<[string, string]> = [
+export const OPENERS: Array<[string, string]> = [
   ['', ''],
   ['', ''],
   ['すみません、', 'すみません、'],
@@ -23,7 +23,7 @@ const OPENERS: Array<[string, string]> = [
  * buildSegments between the item and its count, which is the placement worth
  * drilling.
  */
-const ENDINGS: Array<{ ja: string; kana: string }> = [
+export const ENDINGS: Array<{ ja: string; kana: string }> = [
   { ja: 'ください', kana: 'ください' },
   { ja: 'お願いします', kana: 'おねがいします' },
   { ja: 'もらえますか', kana: 'もらえますか' },
@@ -41,7 +41,7 @@ const ENDINGS: Array<{ ja: string; kana: string }> = [
  * verb at the end is half of understanding spoken Japanese, and a service
  * counter never teaches it.
  * ------------------------------------------------------------------ */
-const KITCHEN_OPENERS: Array<[string, string]> = [
+export const KITCHEN_OPENERS: Array<[string, string]> = [
   ['', ''],
   ['', ''],
   ['おい、', 'おい、'],
@@ -49,7 +49,7 @@ const KITCHEN_OPENERS: Array<[string, string]> = [
   ['ちょっと、', 'ちょっと、'],
 ]
 
-const KITCHEN_ENDINGS: Array<{ ja: string; kana: string }> = [
+export const KITCHEN_ENDINGS: Array<{ ja: string; kana: string }> = [
   { ja: '持ってきて', kana: 'もってきて' },
   { ja: '出して', kana: 'だして' },
   { ja: '取って', kana: 'とって' },
