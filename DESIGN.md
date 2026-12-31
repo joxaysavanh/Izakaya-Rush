@@ -138,11 +138,34 @@ Everything else follows from it:
   rather than 22 s → 9 s) at the same time as demand went up.
 - **The gauge is visible.** `のれん N人待ち` in the HUD is the pressure read-out.
 
+### Four people wait, the rest walk on
+
+The queue is capped at four. Past that, arrivals take one look at the line and walk on — no
+penalty, they were never served. Without the cap the door gauge read `9+` from the second minute
+of every shift: a number that cannot be acted on and tells the player nothing. Capped, it sits at
+3–4 and reads as *a busy pub*, which is the fantasy. The result screen reports how many walked on,
+because that number is the headroom left on the table.
+
 ### Targets are measured, not guessed
 
 `src/game/targets.ts` is generated. `npm run calibrate` replays all 48 stages eight times each with
 a simulated **reference player** (knows the words, ~2 taps a second, slips on one order in ten) and
 writes down what they earn. That number *is* the 目標 (the 2★ line); 1★ is 45% of it and 3★ is 125%.
+
+The three simulated players are **anchored to a real first play**, not invented. The first human
+to play scored ¥6,997 on ramen stage 1; the rookie model reproduces that within 4%. That anchor
+mattered: the original models were all faster than a real beginner, so the ladder sat about twice
+too high and that genuine first shift earned **zero stars** — stage 2 stayed locked after a real
+person played the game properly. The stars now read:
+
+| Star | Line | Who clears it |
+|---|---|---|
+| ★ | 0.40 × 目標 | a first-timer who kept the shop open |
+| ★★ | the 目標 itself | someone who knows the venue's words |
+| ★★★ | 1.35 × 目標 | fast and accurate |
+
+Saved stars are re-derived from the player's best takings every time the game loads, so a rebalance
+never leaves someone locked out of a stage they have in fact cleared.
 
 `npm run balance` then plays every stage as three archetypes and prints which star each lands on:
 
@@ -150,8 +173,8 @@ writes down what they earn. That number *is* the 目標 (the 2★ line); 1★ is
   s1 目標 ¥ 20700 | rookie ¥ 11020 ★ | reference ¥ 20737 ★★ | ace ¥ 34953 ★★★
 ```
 
-A healthy ladder reads rookie ★ / reference ★★ / ace ★★★ — currently 46 of 48 stages do, the two
-exceptions being fourth stages of late venues where a true beginner falls just under 1★.
+A healthy ladder reads rookie ★ / reference ★★ / ace ★★★ through the first four stages, with the
+beginner expected to fall away from stage 5 on. All 48 stages currently read clean.
 
 Two earlier attempts failed and are worth remembering: an analytic formula over average prices
 produced targets that **no perfect run could reach** (101–104% of a shift's maximum revenue), and a

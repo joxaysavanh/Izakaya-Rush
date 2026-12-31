@@ -130,9 +130,10 @@
   padding: 4px 12px 8px;
   display: grid;
   gap: 8px;
-  /* two-seat stages left a dead band of black between the customers and the
-     tray; centring closes the eye travel from bubble to tiles, and `safe`
-     keeps the top row reachable once four seats overflow */
+  /* Centred rather than stretched. Stretching two seats to fill the screen
+     only moved the empty space inside the cards, which looked broken; keeping
+     the cards their own size and floating the group low-centre keeps the trip
+     from order bubble to tiles short. */
   align-content: center;
   align-content: safe center;
 }
@@ -150,8 +151,9 @@
   padding: 9px 10px 10px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 7px;
-  min-height: 112px;
+  min-height: 128px;
   overflow: hidden;
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
@@ -264,10 +266,12 @@
   color: #1c1116;
   border-radius: 12px;
   padding: 8px 10px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
-  flex: 1;
+  /* hug the order rather than stretching to the seat: a tall cream slab with
+     one line floating in the middle of it reads as a bug */
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   flex-wrap: wrap;

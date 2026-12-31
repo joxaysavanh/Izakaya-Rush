@@ -353,8 +353,15 @@ function estimateTarget(base: StageConfig): number {
 }
 
 /** Revenue needed for 1 / 2 / 3 stars. */
+/**
+ * 1★ is deliberately low: it means "you kept the place open", and a first-time
+ * player has to clear it or the next stage never unlocks. A real first shift
+ * came in at ¥6,997 against a ¥14,500 target — 0.48 — so the bar sits at 0.40
+ * to leave room for a worse night. 2★ is the 目標 itself (a player who knows
+ * the words), 3★ wants a third again on top of that.
+ */
 export function starThresholds(target: number): [number, number, number] {
-  return [Math.round(target * 0.45), target, Math.round(target * 1.25)]
+  return [Math.round(target * 0.4), target, Math.round(target * 1.35)]
 }
 
 export function starsFor(revenue: number, target: number): 0 | 1 | 2 | 3 {

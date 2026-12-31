@@ -10,7 +10,7 @@ import { COUNTERS, countJa, countKana } from '../game/counters'
 import type { Profile } from '../store/save'
 
 const VERDICTS: Record<number, string> = {
-  0: 'クビ！ · you are fired',
+  0: '大将に怒られた · the boss is not happy',
   1: 'なんとか · you survived',
   2: 'いい仕事 · nice work',
   3: '完璧！ · flawless shift',
@@ -48,13 +48,25 @@ export function ResultScreen({
 
   const weak = useMemo(() => {
     const tally = new Map<string, number>()
+    // The count the order actually asked for is the memory hook — "you missed
+    // 餃子 一皿" sticks, a generic 二皿 does not — so remember it alongside.
+    const qty = new Map<string, number>()
+    const note = (id: string, weight: number, lineQty?: number) => {
+      tally.set(id, (tally.get(id) ?? 0) + weight)
+      if (lineQty && !qty.has(id)) qty.set(id, lineQty)
+    }
     for (const r of result.records) {
-      for (const id of r.missedItemIds) tally.set(id, (tally.get(id) ?? 0) + 2)
+      for (const id of r.missedItemIds) {
+        note(id, 2, r.order.find((l) => l.itemId === id)?.qty)
+      }
       if (r.outcome === 'walkout') {
-        for (const l of r.order) tally.set(l.itemId, (tally.get(l.itemId) ?? 0) + 1)
+        for (const l of r.order) note(l.itemId, 1, l.qty)
       }
     }
-    return [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
+    return [...tally.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([id, score]) => [id, score, qty.get(id) ?? 1] as const)
   }, [result])
 
   const counterPct =
@@ -171,12 +183,18 @@ export function ResultScreen({
           <div className="tiny muted" style={{ textAlign: 'center', marginTop: 8 }}>
             🟩 perfect · 🟨 late or corrected · 🟥 walked out
           </div>
+          {result.passedBy > 0 && (
+            <div className="tiny faint" style={{ textAlign: 'center', marginTop: 6 }}>
+              のれんの外で諦めた人 {result.passedBy} · {result.passedBy} more saw the queue and
+              walked on. Serve faster and they are yours.
+            </div>
+          )}
         </div>
 
         {weak.length > 0 && (
           <>
             <div className="section-label">反省会 · Review these</div>
-            {weak.map(([id]) => {
+            {weak.map(([id, , n]) => {
               const item = getItem(id)
               const c = COUNTERS[item.counter]
               return (
@@ -184,14 +202,14 @@ export function ResultScreen({
                   key={id}
                   className="review-row"
                   style={{ width: '100%', textAlign: 'left' }}
-                  onClick={() => speakJa(`${item.kana}、${countKana(2, item.counter)}`, { rate: 0.85 })}
+                  onClick={() => speakJa(`${item.kana}、${countKana(n, item.counter)}`, { rate: 0.85 })}
                 >
                   <span className="r-emoji">{item.icon}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <div className="r-ja">{item.ja}</div>
                     {item.kana !== item.ja && <div className="r-kana">{item.kana}</div>}
                     <div className="r-en">
-                      {item.en} · {countJa(2, item.counter)}（{countKana(2, item.counter)}）
+                      {item.en} · {countJa(n, item.counter)}（{countKana(n, item.counter)}）
                     </div>
                   </span>
                   <span className="wcounter">
@@ -203,11 +221,11 @@ export function ResultScreen({
           </>
         )}
 
-        <div className="section-label">送る · Send it to her</div>
+        <div className="section-label">送る · Send it on</div>
         <div className="card">
           <div className="tiny muted" style={{ marginBottom: 9, lineHeight: 1.5 }}>
-            This code is this exact shift. She plays the same customers, the same orders, and
-            chases your ¥{result.revenue.toLocaleString()}.
+            This code is this exact shift. They get the same customers and the same orders, and
+            chase your ¥{result.revenue.toLocaleString()}.
           </div>
           <div className="code-box">{myCode}</div>
           <div style={{ height: 9 }} />

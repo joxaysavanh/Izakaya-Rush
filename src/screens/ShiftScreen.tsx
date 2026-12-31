@@ -154,8 +154,8 @@ export function ShiftScreen({
           <span key={i} className={`lantern ${engine.combo > i ? 'on' : ''}`} />
         ))}
         {queue > 0 && (
-          <span className={`door-queue ${queue >= 4 ? 'busy' : ''}`} aria-label={`${queue}人待ち`}>
-            のれん {queue >= 9 ? '9+' : queue}人待ち
+          <span className={`door-queue ${queue >= 3 ? 'busy' : ''}`} aria-label={`${queue}人待ち`}>
+            のれん {queue}人待ち
           </span>
         )}
       </div>

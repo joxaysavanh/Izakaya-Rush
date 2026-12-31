@@ -113,7 +113,7 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
           ) : (
             <p>
               One shift, same for every player in the world, new at 00:00 UTC. Post the grid and
-              make her beat it.
+              dare them to beat it.
             </p>
           )}
         </button>
@@ -122,8 +122,8 @@ export function HomeScreen({ profile, onGo }: { profile: Profile; onGo: (a: Home
         <div className="section-label">挑戦 · Challenge a friend</div>
         <div className="card">
           <div className="tiny muted" style={{ marginBottom: 9, lineHeight: 1.5 }}>
-            Paste a code she sent you and you'll play the <b>exact same shift</b> — same customers,
-            same orders — with her score as a ghost to chase.
+            Paste a code someone sent you and you'll play the <b>exact same shift</b> — same
+            customers, same orders — with their score as a ghost to chase.
           </div>
           <input
             className="text-input"

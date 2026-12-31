@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { ShiftResult, VenueId } from '../game/types'
-import { STAGES_PER_VENUE, VENUES } from '../game/venues'
+import { STAGES_PER_VENUE, VENUES, stageConfig, starsFor } from '../game/venues'
 
 const KEY = 'izakaya-rush/v1'
 
@@ -95,10 +95,30 @@ function load(): SaveData {
       p.totalRevenue ??= 0
       p.totalServed ??= 0
       p.shiftsPlayed ??= 0
+      regradeStars(p)
     }
     return parsed
   } catch {
     return emptySave()
+  }
+}
+
+/**
+ * Stars are re-derived from the player's best takings every time the save is
+ * loaded, because the targets move whenever the game is rebalanced. Storing
+ * the star count alone would freeze a player out of a stage they have in fact
+ * cleared under the current numbers — which is exactly what happened when the
+ * ladder was first anchored too high.
+ */
+function regradeStars(p: Profile) {
+  for (const key of Object.keys(p.best)) {
+    const [venueId, stageStr] = key.split(':')
+    const stage = Number(stageStr)
+    if (!venueId || !Number.isFinite(stage)) continue
+    const venue = VENUES.find((v) => v.id === venueId)
+    if (!venue) continue
+    const target = stageConfig(venue.id, stage).targetRevenue
+    p.stars[key] = starsFor(p.best[key] ?? 0, target)
   }
 }
 

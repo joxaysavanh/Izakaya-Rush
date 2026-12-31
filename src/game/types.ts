@@ -127,6 +127,8 @@ export interface ShiftResult {
   total: number
   perfect: number
   walkouts: number
+  /** turned away at the door because the queue was full */
+  passedBy: number
   bestCombo: number
   records: ServeRecord[]
   counterAttempts: number

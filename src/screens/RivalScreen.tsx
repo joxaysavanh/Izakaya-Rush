@@ -62,7 +62,7 @@ export function RivalScreen({
           <p className="empty-note">
             No matches yet.
             <br />
-            Finish any shift, copy the code, and send it to her. Whoever earns more on the same
+            Finish any shift, copy the code, and send it to a friend. Whoever earns more on the same
             shift wins — the game keeps score here.
           </p>
         ) : (

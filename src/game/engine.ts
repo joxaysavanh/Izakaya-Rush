@@ -21,6 +21,8 @@ export interface EngineEvents {
 }
 
 const GRACE_MS = 15000
+/** how many people will stand behind the noren before the rest walk on */
+const MAX_QUEUE = 4
 /** share of the bill a delighted customer adds on top, before combo */
 const TIP_RATE = 0.25
 
@@ -38,6 +40,8 @@ export class ShiftEngine {
   countdownMs = 3000
   records: ServeRecord[] = []
   walkouts = 0
+  /** people who saw the queue and walked on — lost custom, but not a mistake */
+  passedBy = 0
   perfect = 0
   counterAttempts = 0
   counterHits = 0
@@ -147,6 +151,17 @@ export class ShiftEngine {
         if (!seat) break // hold at the door until a seat frees
         this.seatCustomer(seat, next)
         this.nextCustomerIdx++
+      }
+
+      // Anyone past the fourth person in the queue takes one look at the line
+      // and walks on. The floor is deliberately oversubscribed, so without
+      // this the queue grows all shift and the gauge just reads "9+" from the
+      // second minute — a number that tells the player nothing and cannot be
+      // acted on. They were never served, so there is no penalty: the cost of
+      // being slow is still the customers you never met.
+      while (this.waitingAtDoor > MAX_QUEUE) {
+        this.nextCustomerIdx++
+        this.passedBy++
       }
     }
 
@@ -371,6 +386,7 @@ export class ShiftEngine {
       total: this.records.length,
       perfect: this.perfect,
       walkouts: this.walkouts,
+      passedBy: this.passedBy,
       bestCombo: this.bestCombo,
       records: this.records,
       counterAttempts: this.counterAttempts,

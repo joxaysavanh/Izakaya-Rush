@@ -25,10 +25,17 @@ export interface Skill {
   slip: number
 }
 
+/**
+ * These are anchored to a real first play, not invented. A first-time human
+ * scored ¥6,997 on ramen stage 1; the rookie numbers below reproduce that to
+ * within 4%, which caught an earlier ladder where every simulated player was
+ * faster than a real beginner and a genuine first shift earned zero stars.
+ * Re-anchor them if you ever get better data than one person's first go.
+ */
 export const SKILLS: Record<string, Skill> = {
-  rookie: { name: 'rookie', think: 2200, tap: 850, slip: 0.3 },
-  reference: { name: 'reference', think: 900, tap: 520, slip: 0.1 },
-  ace: { name: 'ace', think: 350, tap: 420, slip: 0 },
+  rookie: { name: 'rookie', think: 2800, tap: 900, slip: 0.3 },
+  reference: { name: 'reference', think: 1400, tap: 650, slip: 0.15 },
+  ace: { name: 'ace', think: 700, tap: 480, slip: 0.04 },
 }
 
 const STEP = 50

@@ -215,6 +215,10 @@ textarea {
   color: var(--muted);
 }
 
+.faint {
+  color: var(--faint);
+}
+
 .tiny {
   font-size: 12px;
 }
