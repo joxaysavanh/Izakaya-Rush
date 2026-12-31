@@ -1,0 +1,278 @@
+# 居酒屋ラッシュ — Izakaya Rush
+
+**A high-pressure Japanese listening game.** You run a counter. Customers speak their orders in
+Japanese. You have seconds to read the bubble, parse the counter word, grab the right items, and
+serve before patience runs out.
+
+No English on the order. No multiple choice. You either understood it or you didn't.
+
+---
+
+## 1. Why this works as a learning tool
+
+Flashcard apps train *recognition in silence with unlimited time*. Real Japanese arrives as
+**sound, fast, in a sentence, with a counter attached**. Izakaya Rush trains the thing flashcards
+can't:
+
+| Skill | How the game forces it |
+|---|---|
+| **Listening** | The order is spoken first. The bubble is a crutch you can turn off. |
+| **Counters** | 「生ビール**２杯**」 is `nama-biiru **ni-hai**`, but 「３杯」 is `**san-bai**` and 「６杯」 is `**rop-pai**`. You cannot fake this. Serve 3 when they said 2 and you lose the table. |
+| **Numbers under pressure** | Quantity is never shown as a digit in the bubble — it's written in kanji/kana. |
+| **Vocabulary breadth** | 6 venues × ~25 items = 150+ concrete everyday nouns, all food/drink/shop words you'd actually use in Japan. |
+| **Polite register** | Orders rotate through 〜をください / 〜をお願いします / 〜をもらえますか / 〜で / すみません、〜 |
+| **Adjectives & modifiers** | Later stages add 冷たい・熱い・大盛り・ホット・アイス・追加 as order modifiers that change which tile is correct. |
+| **Set phrases** | Konbini stage adds 温めますか / 袋はいりますか / お箸はおつけしますか as *decisions you must answer*, not vocabulary you read. |
+
+### The pedagogy loop
+
+```
+新メニュー (pre-shift)   →   シフト (the rush)   →   反省会 (post-shift review)
+ hear + see new words        high-pressure recall      only what you got wrong
+      ~20 seconds                 90 seconds              ~20 seconds
+```
+
+Every vocabulary item carries a **mastery score (0–5) per player**. The order generator is weighted
+to pull in weak items 3× more often than mastered ones, so the game turns into a personalised SRS
+that never shows you a "review queue" — it just quietly keeps stabbing at your gaps.
+
+---
+
+## 2. Core loop (what you actually do with your thumbs)
+
+```
+┌─────────────────────────────────┐
+│  ¥4,200    🔥x3      ⏱ 0:48     │   ← revenue, combo, clock
+├─────────────────────────────────┤
+│  ●●●○○  ●●●●●  ●●○○○            │   ← patience rings
+│  ┌─────┐ ┌─────┐ ┌─────┐        │
+│  │ 🧑   │ │ 👩   │ │ 🧓   │        │   ← seats (tap to serve)
+│  └─────┘ └─────┘ └─────┘        │
+│  「生ビール ふたつと              │   ← speech bubble (tap = replay audio)
+│    えだまめ ひとつ ください」      │
+├─────────────────────────────────┤
+│  TRAY:  🍺×2  🫛×1       [CLEAR] │   ← what you've picked up
+├─────────────────────────────────┤
+│ 🍺    🍶    🍵    🫛    🍗   🍢  │
+│ 生ビール 日本酒 お茶  枝豆  唐揚げ おでん │   ← item tiles (tap to add)
+│ 🍟    🥗    🍙    🧊    🍋   🥚  │
+└─────────────────────────────────┘
+```
+
+1. A customer sits down. The order is **spoken in Japanese** and a bubble appears.
+2. Their patience ring starts draining (speed set by stage + customer archetype).
+3. You tap item tiles to build a tray. Tap a tray chip to remove it.
+4. You tap the **customer** to serve.
+   - **Perfect** → ¥ + tip + combo up + 「ありがとう！」
+   - **Wrong** → they bark 「ちがいます！」, patience takes a 35% hit, combo resets, and the
+     correct tiles flash green for 700 ms (the teaching moment).
+5. Patience hits zero → customer storms out, you lose the cover charge, reputation drops.
+6. Shift ends on the clock. Revenue vs. target → ★ ★ ★.
+
+**Why tap-to-tray and not drag?** Thumb reachability on a phone. Drag-and-drop on a 6-inch screen
+with 12 tiles is misery; tapping is instant, precise, and leaves both hands free to panic.
+
+---
+
+## 3. Progression
+
+### Venues (unlock by total ★)
+
+| # | Venue | Unlock | Teaches | Counters |
+|---|---|---|---|---|
+| 1 | 🍜 **屋台ラーメン** Ramen Stall | start | 5 words, slow, furigana on | 〜つ |
+| 2 | 🏮 **居酒屋** Izakaya | ★6 | drinks + small plates, the big one | 杯 / 本 / 皿 |
+| 3 | ☕ **喫茶店** Kissaten | ★16 | hot/cold, sizes, sweets | 杯 / つ / 個 |
+| 4 | 🍣 **寿司屋** Sushi Bar | ★28 | fish names, 貫, わさび抜き | 貫 / 皿 |
+| 5 | 🥐 **パン屋** Bakery | ★42 | baked goods, bagging | 個 / 斤 / 袋 |
+| 6 | 🏪 **コンビニ** Konbini | ★58 | mixed goods + service questions | 点 / 本 / 枚 |
+
+### Stages within a venue (1–8)
+
+Each stage ratchets **four dials independently**, so difficulty grows along the axis you're weakest
+on rather than all at once:
+
+| Dial | Stage 1 | Stage 8 |
+|---|---|---|
+| Items on the board | 5 | 18 |
+| Items per order | 1 | 3 |
+| Max quantity | 1 | 6 |
+| Seats | 2 | 4 |
+| Patience | 26 s | 14 s |
+| Demand vs. quick hands | ×1.1 | ×1.6 |
+| Furigana | forced on | off |
+| Bubble delay | instant | 1.4 s after audio (listen first!) |
+| Modifiers | none | 大盛り / 替え玉 / わさび抜き / レジ袋 |
+
+### The sentences have to be right
+
+Orders are generated, so the grammar rules are in code rather than in a script:
+
+- A counter is adverbial, so **を never follows it**. 「ビール一杯をください」is wrong; the game
+  emits 「ビール一杯ください」or 「ビールを一杯ください」, picking one habit per sentence the way a
+  real speaker is consistent inside one breath. (This was a live bug — worth keeping a test eye on.)
+- Modifier options take で (「大盛りで」「わさび抜きで」); object options are counted normally
+  (「レジ袋一枚」「お箸一つ」).
+- Lines join with と, and endings rotate between ください / お願いします / もらえますか with
+  openers すみません / あのー / えーと.
+- Counters are chosen to be what a person would actually say: おでん一つ, not おでん一点.
+
+Stage 8 of every venue is a **「聞き取り」 (listening-only) stage** — no bubble at all, audio only.
+That's the real exam, and it's where the game stops being a reading test.
+
+### The floor is always oversubscribed
+
+The single most important balance rule: **more customers arrive than anyone can serve.** Arrival
+gaps are not hand-drawn, they are derived — the stage works out how long one order takes quick
+hands (`420 ms` to read, `430 ms` a tap, one tap per unit plus one to hand the tray over) and then
+sends customers *faster than that*, from ×1.1 on stage 1 to ×1.6 on stage 8.
+
+Everything else follows from it:
+
+- **Score measures skill.** When the floor empties, a beginner and an expert both serve everyone
+  and finish within 2% of each other — the score stops meaning anything and 3★ becomes
+  unreachable by design. An early build had exactly that bug: rookie ¥5,872, ace ¥5,969.
+- **Thinking is safe, dithering is expensive.** Customers queue behind the noren without losing
+  patience, so taking ten seconds to sound out 「六杯」 costs you a customer you never met — not
+  the one you were halfway through. That is why patience could be made *more* generous (26 s → 14 s
+  rather than 22 s → 9 s) at the same time as demand went up.
+- **The gauge is visible.** `のれん N人待ち` in the HUD is the pressure read-out.
+
+### Targets are measured, not guessed
+
+`src/game/targets.ts` is generated. `npm run calibrate` replays all 48 stages eight times each with
+a simulated **reference player** (knows the words, ~2 taps a second, slips on one order in ten) and
+writes down what they earn. That number *is* the 目標 (the 2★ line); 1★ is 45% of it and 3★ is 125%.
+
+`npm run balance` then plays every stage as three archetypes and prints which star each lands on:
+
+```
+  s1 目標 ¥ 20700 | rookie ¥ 11020 ★ | reference ¥ 20737 ★★ | ace ¥ 34953 ★★★
+```
+
+A healthy ladder reads rookie ★ / reference ★★ / ace ★★★ — currently 46 of 48 stages do, the two
+exceptions being fourth stages of late venues where a true beginner falls just under 1★.
+
+Two earlier attempts failed and are worth remembering: an analytic formula over average prices
+produced targets that **no perfect run could reach** (101–104% of a shift's maximum revenue), and a
+tip-based quality spread couldn't separate players either, because when everyone serves everyone,
+tips differ by only a few per cent. Throughput is the only honest differentiator.
+
+### Endless modes
+
+- **ラッシュアワー Rush Hour** — endless, patience shrinks every 30 s, leaderboard per venue.
+- **常連 Regulars** — only your weakest 12 words, infinite patience, pure drill.
+
+---
+
+## 4. The two-player system (zero backend, zero cost)
+
+You and your partner play on **separate phones** with **no server**, using
+**deterministic seeded shifts**.
+
+Every shift is generated from a single integer seed. Same seed → byte-identical shift: same
+customers, same orders, same arrival times, same patience. So a score is comparable if and only if
+the seed matches.
+
+### Challenge codes
+
+Finish a shift → the game mints a code:
+
+```
+IZ2-4K9FQ3-1240
+ │    │       └── your score
+ │    └────────── venue + stage + seed (base36)
+ └─────────────── format version
+```
+
+Paste it in LINE / WhatsApp / iMessage. Your partner opens the game, hits **挑戦 Challenge**, pastes
+the code, and plays **the exact same shift** with your score as a **ghost bar** creeping along the
+top of their screen in real time. Beating it mid-shift gives a 「追い越した！」 flash.
+
+A code is also a link: `…/izakaya-rush/?c=IZ2-4K9FQ3-1240`. Tap it in chat → the PWA opens straight
+into the challenge. **This is the whole multiplayer system.** It costs nothing to run and works on
+aeroplane mode.
+
+### Head-to-head board
+
+Imported codes are stored locally, so the home screen keeps a running rivalry:
+
+```
+    YOU  ━━━━━━━━━━━━━━  7 wins
+   HER   ━━━━━━━━━━━━━━━━━━━━━  11 wins     😤
+```
+
+---
+
+## 5. The viral hook: 今日のシフト (Daily Shift)
+
+One shift per calendar day, seeded from the UTC date, **identical for every player on Earth**.
+Venue and stage rotate on a weekly cycle. One attempt. Then you get a share card:
+
+```
+居酒屋ラッシュ #412  ★★☆
+¥6,340 · 11/13 served · 🔥x7
+
+🟩🟩🟨🟩🟩🟥🟩🟩🟩🟨🟩🟩🟥
+counters 9/11 · listening-only
+
+izakaya-rush.app
+```
+
+Emoji grid = per-customer result (🟩 perfect / 🟨 slow / 🟥 wrong or walked out). Spoiler-free,
+instantly legible, and it posts cleanly to X / Threads / Discord. It's the Wordle mechanic applied
+to Japanese listening: one shared puzzle a day, a bragging-rights grid, and a number your friends
+can beat.
+
+---
+
+## 6. Feel / juice
+
+Learning games die when they feel like homework, so the budget goes into:
+
+- **Audio first.** Order is spoken before the bubble renders. Tap the bubble to hear it again —
+  unlimited replays, but the clock is running, so replaying costs you money.
+- **Customer archetypes** with different voices and patience:
+  サラリーマン (fast, impatient, orders beer), 学生 (slow, cheap, big orders),
+  おばあちゃん (very patient, mumbles — slower speech rate), 観光客 (weird accent, simple orders),
+  常連 (regular — orders 「いつもの」 and you must *remember* their usual from last time).
+- **The lantern.** Combo lights the 提灯 at the top of the screen; at 🔥x5 the whole bar warms up.
+- **WebAudio SFX**, synthesised at runtime (no audio files to download): tile tap, correct chime,
+  angry buzz, door chime 「いらっしゃいませ」.
+- **Haptics** on iOS where available.
+
+---
+
+## 7. Technical shape
+
+| Concern | Decision |
+|---|---|
+| Stack | Vite + React 19 + TypeScript, no game engine |
+| Rendering | Plain DOM + CSS transforms. 60 fps is trivial at this element count, and DOM gives free text layout for Japanese. |
+| State | Mutable engine object + `useSyncExternalStore`. No immutable churn in the rAF loop. |
+| Audio | `speechSynthesis` with a `ja-JP` voice (Kyoko on iOS, free, on-device). SFX via `AudioContext` oscillators. Zero audio assets. |
+| Speech text | TTS is fed the **kana** reading, not the kanji, so counter readings are guaranteed correct (二杯 → にはい, never にばい). |
+| Persistence | `localStorage` per profile: progress, ★, mastery scores, rivalry record. |
+| Offline | `vite-plugin-pwa` precaches the whole app. Fully playable on a plane. |
+| Hosting | Static. GitHub Pages / Netlify / Cloudflare Pages — **$0 forever**. |
+| iPhone | `100dvh`, `viewport-fit=cover`, safe-area insets, `user-scalable=no`, `apple-mobile-web-app-capable`. Installs to Home Screen with its own icon and no browser chrome. |
+
+### Why not Expo
+
+Expo Web ships React Native Web, which costs ~100 KB of shim to give us worse text layout for
+Japanese, worse CSS animation, and a `<Text>`/`<View>` abstraction we don't need — the game is a
+DOM app. The PWA result on iPhone is identical. If the game ever justifies an App Store build,
+the game logic in `src/game/` is pure TypeScript with no DOM dependency and ports in an afternoon.
+
+---
+
+## 8. Roadmap beyond v1
+
+- **おまかせ mode** — the customer says 「おまかせで」 and you must build a *plausible* order; scored
+  on category fit, not exact match.
+- **Kitchen chain** — some items need cooking: tap 🍳, wait, plate it. Adds real time-management.
+- **Keigo layer** — your own replies become the input: pick the right 敬語 response to
+  「お会計お願いします」.
+- **Custom word packs** — import a CSV of your own vocab and the game builds a venue around it.
+  This is the feature that makes it useful to every Japanese learner, not just ours.
+- **Community daily** — if there's ever a reason to pay for a server: a global daily leaderboard.
