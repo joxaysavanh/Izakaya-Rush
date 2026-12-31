@@ -66,32 +66,42 @@ export default function App() {
     setPendingCode(code)
   }, [])
 
+  // Open the challenge in the same pass that records it. Saving it first and
+  // waiting for the effect to run again does not work: the store mutates
+  // profiles in place, so `profile` keeps its identity, the deps never change,
+  // and a first-time link would save the challenge and then drop you on the
+  // home screen — which is exactly what a friend tapping your link gets.
   useEffect(() => {
     if (!profile || !pendingCode) return
-    const c = profile.challenges.find((x) => x.code === pendingCode)
-    if (!c) {
-      const parsed = challengeFromUrl(`?c=${pendingCode}`)
-      if (parsed) {
-        addChallenge(profile.id, {
-          code: pendingCode,
-          venueId: parsed.venueId,
-          stage: parsed.stage,
-          seed: parsed.seed,
-          theirScore: parsed.score,
-          from: 'them',
-          at: Date.now(),
-        })
-      }
-      return
-    }
     setPendingCode(null)
+
+    const known = profile.challenges.find((x) => x.code === pendingCode)
+    const parsed = known ? null : challengeFromUrl(`?c=${pendingCode}`)
+    if (parsed) {
+      addChallenge(profile.id, {
+        code: pendingCode,
+        venueId: parsed.venueId,
+        stage: parsed.stage,
+        seed: parsed.seed,
+        theirScore: parsed.score,
+        from: 'them',
+        at: Date.now(),
+      })
+    }
+
+    const c = known ?? parsed
+    if (!c) return // not a code we can read; leave the player on the home screen
+
     setRoute({
       s: 'learn',
       launch: {
         venueId: c.venueId,
         stage: c.stage,
         seed: c.seed,
-        challenge: { code: c.code, score: c.theirScore },
+        challenge: {
+          code: pendingCode,
+          score: known ? known.theirScore : parsed!.score,
+        },
       },
     })
   }, [profile, pendingCode])
