@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { speakJa, unlockSpeech } from '../audio/speech'
 import { unlockAudio } from '../audio/sfx'
+import { EndingDrill } from '../components/EndingDrill'
 import { PatternStrip } from '../components/PatternStrip'
 import { TopBar } from '../components/ui'
 import { laoReading } from '../game/laoKana'
 import { PHRASE_SECTIONS, type Phrase, type PhraseSection } from '../game/phrases'
+import type { Profile } from '../store/save'
 
 /**
  * ຮຽນປະໂຫຍກ · Phrases.
@@ -16,8 +18,10 @@ import { PHRASE_SECTIONS, type Phrase, type PhraseSection } from '../game/phrase
  * Nothing is timed, nothing is scored, and nothing here is locked — the same
  * rules as the word section, for the same reason.
  */
-export function PhraseScreen({ onBack }: { onBack: () => void }) {
+export function PhraseScreen({ profile, onBack }: { profile: Profile; onBack: () => void }) {
   const [tab, setTab] = useState<PhraseSection['id']>('order')
+  const [drilling, setDrilling] = useState(false)
+  const [scored, setScored] = useState<string | null>(null)
 
   useEffect(() => {
     unlockAudio()
@@ -25,6 +29,31 @@ export function PhraseScreen({ onBack }: { onBack: () => void }) {
   }, [])
 
   const section = PHRASE_SECTIONS.find((s) => s.id === tab) ?? PHRASE_SECTIONS[0]
+  const register = section.id === 'kitchen' ? 'kitchen' : 'polite'
+
+  if (drilling) {
+    return (
+      <div className="screen fade-in">
+        <TopBar
+          title="ຟັງແລ້ວທາຍ"
+          sub="Listen to the end · 最後まで聞く"
+          onBack={() => setDrilling(false)}
+        />
+        <div className="scroll">
+          <EndingDrill
+            key={register}
+            register={register}
+            mastery={profile.mastery}
+            onDone={(right, total) => {
+              setScored(total > 0 ? `${right}/${total}` : null)
+              setDrilling(false)
+            }}
+            onSkip={() => setDrilling(false)}
+          />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="screen fade-in">
@@ -35,7 +64,10 @@ export function PhraseScreen({ onBack }: { onBack: () => void }) {
           <button
             key={s.id}
             className={`tab ${tab === s.id ? 'on' : ''}`}
-            onClick={() => setTab(s.id)}
+            onClick={() => {
+              setTab(s.id)
+              setScored(null)
+            }}
           >
             {s.tab}
           </button>
@@ -63,7 +95,14 @@ export function PhraseScreen({ onBack }: { onBack: () => void }) {
           </div>
         ))}
 
-        <div className="card tiny muted lo" style={{ lineHeight: 1.7 }}>
+        {section.pattern && (
+          <button className="btn" onClick={() => setDrilling(true)}>
+            🎧 ຟັງແລ້ວທາຍ · Hear a real order, name the ending
+            {scored && <span className="tiny muted"> · last time {scored}</span>}
+          </button>
+        )}
+
+        <div className="card tiny muted lo" style={{ lineHeight: 1.7, marginTop: 12 }}>
           ທຸກປະໂຫຍກໃນນີ້ແມ່ນປະໂຫຍກທີ່ເກມເວົ້າແທ້ໆ — ບໍ່ມີອັນໃດທີ່ເພີ່ມມາລອຍໆ.
           <br />
           Every phrase here is one the game actually says. Nothing is invented for the lesson.

@@ -201,6 +201,43 @@ game grows a phrase nothing teaches. Teaching a phrase the player will never
 hear would be worse than teaching nothing, and a lesson that silently drifts
 out of sync with the game is the same bug a year later.
 
+### ຟັງແລ້ວທາຍ — the listening drill
+
+Reading the phrase list does not give you the thing the game demands. Japanese
+holds the operative word until the end, so a whole order has to be heard out
+before it can be acted on, and 「ビールを二杯**ください**」and
+「長ねぎを二本**持ってきて**」are identical for most of their length.
+
+So the drill plays a whole order and asks one question: how did it end. The
+prompt is audio and nothing else — no bubble, no text — and the answer is the
+last word.
+
+Three things make it honest:
+
+- **The questions are not written.** They come out of `generateShift`, the same
+  function the shift screen uses, so a drill question is indistinguishable from
+  a real customer and stays that way on its own when the grammar changes.
+- **No new vocabulary.** Orders are built from items this player has already
+  met, best-known first, so the nouns are never the obstacle. A profile with
+  nothing learned yet falls back to the register's opening stage — the only
+  words the game can promise are not new, because they are the first it teaches.
+- **No invented distractors.** The choices are every ending that register
+  really uses: three for a shop, five for the kitchen. A wrong answer is always
+  something a customer could have said instead.
+
+One deliberate departure from the shift: the generator weights ください and
+お願いします twice each, so ten straight orders can easily never say
+もらえますか — and a drill you pass by always guessing ください teaches nothing.
+It therefore generates a surplus of real orders and takes them round-robin by
+ending. Every sentence asked is still exactly one the generator produced; only
+which of them get asked is balanced. `phrase-check` fails if ten questions ever
+miss an ending.
+
+The reveal puts the sentence back together in its pieces — items in amber,
+counts in green, particles faint, the ending underlined — which is the same
+decomposition `PatternStrip` teaches, now applied to a sentence the player has
+just heard rather than to an example.
+
 ### The crutches come off as you learn
 
 The bubble said 枝豆 and the tile said 枝豆 — a shape match, no comprehension

@@ -21,6 +21,7 @@ import {
   patternSpeech,
 } from '../src/game/phrases'
 import { laoReading } from '../src/game/laoKana'
+import { drillPool, endingQuestions } from '../src/game/endingDrill'
 
 let failures = 0
 const fail = (msg: string) => {
@@ -91,6 +92,47 @@ for (const pattern of [ORDER_PATTERN, KITCHEN_PATTERN]) {
   console.log(`    ${pattern.en}`)
   const ending = pattern.slots.at(-1)
   if (!ending || !taught.has(ending.ja)) fail(`${pattern.id}: the ending slot is not a taught phrase`)
+}
+
+/* ---- 6. the listening drill ---------------------------------------- */
+console.log('\n--- ຟັງແລ້ວທາຍ · the listening drill ------------------------')
+for (const register of ['polite', 'kitchen'] as const) {
+  // a profile that has never played: the drill must still work, and must still
+  // refuse to use a word the game has not taught yet
+  const pool = drillPool(register, {})
+  const allowed = new Set(pool)
+  const questions = endingQuestions(register, pool, 10, 12345)
+
+  if (questions.length < 10) fail(`${register}: asked for 10 questions, got ${questions.length}`)
+
+  for (const q of questions) {
+    if (!q.choices.some((c) => c.id === q.answer.id)) {
+      fail(`${register}: the answer ${q.answer.ja} is not among the choices`)
+    }
+    if (!taught.has(q.answer.ja)) {
+      fail(`${register}: the drill can answer ${q.answer.ja}, which nothing teaches`)
+    }
+    for (const seg of q.segments) {
+      if (seg.itemId && !allowed.has(seg.itemId)) {
+        fail(`${register}: ${seg.ja} is in a question but not in the drill pool`)
+      }
+    }
+    const ending = q.segments.at(-1)
+    if (ending?.ja !== q.answer.ja) {
+      fail(`${register}: the question ends on ${ending?.ja} but the answer is ${q.answer.ja}`)
+    }
+  }
+
+  // a drill you can pass by always guessing ください teaches nothing, so ten
+  // questions must between them use every ending the register has
+  const spread = new Set(questions.map((q) => q.answer.ja))
+  const every = new Set(questions[0]?.choices.map((c) => c.ja) ?? [])
+  for (const ja of every) {
+    if (!spread.has(ja)) fail(`${register}: ten questions never once ended on ${ja}`)
+  }
+  console.log(`  ${register}: ${questions.length} questions, ${pool.length} words, ${spread.size} different endings`)
+  console.log(`    e.g. ${questions[0]?.segments.map((s) => s.ja).join('')}`)
+  console.log(`         -> ${questions[0]?.answer.ja}  (${questions[0]?.choices.length} choices)`)
 }
 
 console.log(failures === 0 ? '\nphrases line up with the game' : `\n${failures} problem(s)`)

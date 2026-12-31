@@ -288,7 +288,9 @@ export default function App() {
         <StudyScreen profile={profile} onBack={() => setRoute({ s: 'home' })} />
       )}
 
-      {route.s === 'phrases' && <PhraseScreen onBack={() => setRoute({ s: 'home' })} />}
+      {route.s === 'phrases' && (
+        <PhraseScreen profile={profile} onBack={() => setRoute({ s: 'home' })} />
+      )}
 
       {route.s === 'settings' && (
         <SettingsScreen

@@ -1257,3 +1257,87 @@ input[type='range'] {
   color: var(--faint);
   margin-top: 4px;
 }
+
+/* ------------------------------------------------------------------ *
+ * ຟັງແລ້ວທາຍ — the listening drill
+ *
+ * The prompt is audio and nothing else, so everything here is about the
+ * answer: the choices, and then the sentence taken apart afterwards.
+ * ------------------------------------------------------------------ */
+
+.drill-ask {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 10px 2px 9px;
+}
+
+.dc-ja {
+  font-family: var(--font-round);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dc-lo {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* the sentence, in the pieces the generator built it from */
+.drill-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 1px;
+  font-family: var(--font-round);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+.dseg {
+  padding: 0 1px;
+}
+
+.dseg.item {
+  color: var(--glow);
+  font-weight: 700;
+}
+
+.dseg.count {
+  color: var(--good);
+  font-weight: 700;
+}
+
+.dseg.particle {
+  color: var(--faint);
+}
+
+/* the ending is the one being drilled, so it is the one that stands out */
+.dseg.phrase {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* the opener is a phrase too, but it is at the front and carries no weight —
+   nothing distinguishes the two in the data, so dim the first segment */
+.drill-sentence .dseg.phrase:first-child {
+  color: var(--muted);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.drill-reading {
+  font-size: 11.5px;
+  margin-bottom: 10px;
+}
+
+.drill-answer {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 10px;
+}
